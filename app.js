@@ -23,7 +23,7 @@ function msgPeca(p){const l=[(C.mensagem_pedido||'Oi! Quero a peça:').trim(),''
  if(p.foto)l.push('','Foto: '+p.foto);
  l.push('','Pode confirmar se está disponível?');return l.join('\n')}
 Promise.all([get('config','select=*').catch(()=>[]),get('pecas','select=*&order=destaque.desc,criado_em.desc')]).then(([cf,js])=>{
- if(Array.isArray(cf))cf.forEach(r=>C[r.chave]=r.valor);aplicaConfig();
+ if(Array.isArray(cf))cf.forEach(r=>C[r.chave]=r.valor);aplicaConfig();aplicaDeco();
  const rows=js.map(p=>({nome:p.nome,desc:p.descricao,preco:p.preco,orig:p.preco_original,promo:p.promocao,tema:p.tema||'Outros',foto:p.foto_url||'',
   est:p.estoque,disp:p.disponivel&&(p.estoque==null||p.estoque>0),dest:p.destaque}));
  const temas=['Todos',...new Set(rows.map(p=>p.tema))];let at='Todos';
@@ -122,3 +122,16 @@ $('fFrete').onsubmit=async e=>{e.preventDefault();const r=$('freteRes');const ce
  else{const reg=Object.keys(REG).find(k=>REG[k].includes(d.uf));const v=num(d.uf===ORIGEM?cfg('frete_local'):cfg('frete_'+reg.toLowerCase()));
   corpo=`Frete estimado: <span class="preco">${v==null?'consulte':money(v)}</span><br><small>${esc(cfg('frete_aviso'))}</small>`}
  r.innerHTML=`<b>${esc(local)}</b><br>${corpo}<br><a class="btn" target="_blank" rel="noopener" href="${zap(msg)}">Confirmar no WhatsApp</a> <a class="lnk" target="_blank" rel="noopener" href="https://www2.correios.com.br/sistemas/precosprazos/">Ver no site dos Correios ↗</a>`};
+
+// ---- Decoração temática
+const DECO={natal:{f:'🎄 Feliz Natal! Presenteie com peças feitas à mão 🎁',e:['❄️','🎄','⭐','🎁']},
+ pascoa:{f:'🐰 Feliz Páscoa! Peças fofas para presentear 🥚',e:['🥚','🐰','🌷','🐣']},
+ carnaval:{f:'🎭 É Carnaval! Cores e alegria em cada peça 🎉',e:['🎊','🎉','🎭','⭐']},
+ junina:{f:'🌽 Arraiá da Magical! Peças para a festa junina 🔥',e:['🌽','🎈','⭐','🔥']},
+ halloween:{f:'🎃 Halloween! Peças assustadoramente fofas 🦇',e:['🎃','🦇','👻','🕸️']},
+ namorados:{f:'💖 Dia dos Namorados! Presenteie com carinho 💘',e:['💖','💘','💕','🌹']}};
+function aplicaDeco(){const k=C.deco;if(!k||!DECO[k])return;const d=DECO[k];document.documentElement.setAttribute('data-deco',k);
+ const bar=document.createElement('div');bar.id='decoBar';bar.textContent=(C.deco_faixa&&C.deco_faixa.trim())||d.f;document.body.insertBefore(bar,document.body.firstChild);
+ const fx=document.createElement('div');fx.id='decoFx';fx.setAttribute('aria-hidden','true');
+ for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=d.e[i%d.e.length];s.style.left=(i*6.4+Math.random()*4)+'%';s.style.fontSize=(16+Math.random()*14)+'px';s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*14)+'s';fx.appendChild(s)}
+ document.body.appendChild(fx)}

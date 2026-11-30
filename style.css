@@ -45,3 +45,27 @@ header{color:var(--hdfg)}
 .corbox{margin:4px 0 8px}.corbox .frete{margin-bottom:6px}.small{font-size:14px;min-height:20px}.total{font-family:Silkscreen,monospace;color:var(--r);margin:10px 0}
 #oSend{display:block;width:100%}#oSend.off{background:#888;pointer-events:none}
 [hidden]{display:none!important}
+
+/* ===== Decoração temática (ligada pelo painel) ===== */
+#decoBar{display:none;text-align:center;padding:8px 12px;font:700 14px Silkscreen,monospace;letter-spacing:.5px;color:#fff;background:var(--deco-bar,#D7263D)}
+html[data-deco] #decoBar{display:block}
+#decoFx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+#decoFx span{position:absolute;top:-10%;font-size:20px;opacity:.85;animation:decoFall linear infinite}
+@keyframes decoFall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#decoFx{display:none}}
+html[data-deco] .hero{background:var(--hero)}
+html[data-deco] .hero h1:before,html[data-deco] .hero h1:after{content:var(--deco-e,'');margin:0 .4em}
+html[data-deco=natal]{--deco-bar:#0B6B3A;--deco-e:'🎄';--hero:#DDEFD9}
+html[data-deco=pascoa]{--deco-bar:#7B52C4;--deco-e:'🐰';--hero:#E9DDF7}
+html[data-deco=carnaval]{--deco-bar:linear-gradient(90deg,#D7263D,#7B52C4);--deco-e:'🎭';--hero:linear-gradient(90deg,#FBEAB0,#F8C8D4,#BFD7EA,#D9C8F0)}
+html[data-deco=junina]{--deco-bar:#A9540F;--deco-e:'🌽';--hero:#FBEAB0}
+html[data-deco=halloween]{--deco-bar:#1A1A1D;--deco-e:'🎃';--hero:#FFE1C2}
+html[data-deco=namorados]{--deco-bar:#D7263D;--deco-e:'💖';--hero:#F8C8D4}
+html[data-deco=halloween] #decoBar{color:#FF9A3C}
+html[data-deco][data-theme=dark]{--herofg:#F3ECE4}
+html[data-deco=natal][data-theme=dark]{--hero:#1F3A2A}
+html[data-deco=pascoa][data-theme=dark]{--hero:#2E2545}
+html[data-deco=carnaval][data-theme=dark]{--hero:linear-gradient(90deg,#4A4222,#3A1F27,#2F4558,#3B3350)}
+html[data-deco=junina][data-theme=dark]{--hero:#4A3A12}
+html[data-deco=halloween][data-theme=dark]{--hero:#2A1A33}
+html[data-deco=namorados][data-theme=dark]{--hero:#3A1F27}
