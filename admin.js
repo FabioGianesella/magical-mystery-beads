@@ -16,7 +16,7 @@ $('foto').onchange=()=>{const f=$('foto').files[0];$('prev').style.display=f?'bl
 async function carregar(){const {data}=await sb.from('pecas').select('*').order('criado_em',{ascending:false});pecas=data||[];
  $('temas').innerHTML=[...new Set(pecas.map(p=>p.tema))].map(t=>`<option value="${esc(t)}">`).join('');
  $('lista').innerHTML=pecas.map(p=>`<div class="item">${p.foto_url?`<img src="${esc(p.foto_url)}" alt="">`:'<div class="ph2"></div>'}
- <div class="t"><b>${esc(p.nome)}</b><br>R$ ${p.preco==null?'—':Number(p.preco).toFixed(2).replace('.',',')} · ${esc(p.tema)} · estoque: ${p.estoque}${p.estoque<=0||!p.disponivel?' · ESGOTADA':''}${p.promocao?' · 🏷️ PROMOÇÃO':''}${p.destaque?' · ★':''}</div>
+ <div class="t"><b>${esc(p.nome)}</b><br>Preço: R$ ${p.preco==null?'—':Number(p.preco).toFixed(2).replace('.',',')} · Tema: ${esc(p.tema)} · Estoque: ${p.estoque}${p.estoque<=0||!p.disponivel?' · ESGOTADA':''}${p.promocao?' · 🏷️ PROMOÇÃO':''}${p.destaque?' · ★ Destaque':''}</div>
  <button data-e="${p.id}">Editar</button><button data-d="${p.id}">Excluir</button></div>`).join('')||'<p>Nenhuma peça ainda.</p>'}
 function limpar(){edit=null;fotoAtual=null;$('fp').reset();$('estoque').value='';$('prev').style.display='none';$('tit').textContent='Nova peça';$('cancel').hidden=true}
 $('cancel').onclick=limpar;
@@ -47,6 +47,13 @@ $('fc').onsubmit=async e=>{e.preventDefault();document.querySelectorAll('#fc but
  const rows=[...document.querySelectorAll('#fc [data-k]')].map(el=>({chave:el.dataset.k,valor:el.type==='checkbox'?(el.checked?'1':'0'):el.value.trim()}));
  const {error}=await sb.from('config').upsert(rows);$('msgc').textContent=error?'Erro: '+error.message:'Textos salvos! Já aparecem no site.';document.querySelectorAll('#fc button').forEach(b=>b.disabled=false)};
 
+// Rótulos visíveis acima de todos os campos
+document.querySelectorAll('#painel input[placeholder],#painel textarea[placeholder],#fs2 input').forEach(el=>{
+ if(el.type==='checkbox'||el.type==='file'||el.closest('.lb'))return;
+ const txt=el.dataset.label||el.placeholder;if(!txt)return;
+ const l=document.createElement('label');l.className='lb';const sp=document.createElement('span');sp.textContent=txt;
+ el.parentNode.insertBefore(l,el);l.appendChild(sp);l.appendChild(el)});
+
 // Olhinho para mostrar/ocultar senha
 document.querySelectorAll('input[type=password]').forEach(inp=>{
  const w=document.createElement('div');w.style.cssText='position:relative;display:block';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
@@ -55,3 +62,4 @@ document.querySelectorAll('input[type=password]').forEach(inp=>{
  b.style.cssText='position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:6px 8px;font-size:18px;cursor:pointer';
  b.onclick=()=>{const v=inp.type==='password';inp.type=v?'text':'password';b.textContent=v?'🙈':'👁️';b.title=v?'Ocultar senha':'Mostrar senha'};
  w.appendChild(b)});
+

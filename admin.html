@@ -7,7 +7,7 @@ input,textarea,select{padding:8px;border:2px solid var(--k);border-radius:8px;fo
 .item{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--k);border-radius:12px;padding:8px;margin-bottom:8px}
 .item img,.item .ph2{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--l)}.item div.t{flex:1}
 button{cursor:pointer;border:2px solid var(--k);background:var(--y);color:var(--yfg);border-radius:8px;padding:8px 12px;font-family:Silkscreen,monospace}
-button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(--r);min-height:1.2em}.menu{position:sticky;top:0;background:var(--c);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:5;border-bottom:2px solid var(--k);margin-bottom:12px}.menu a{color:var(--yfg);background:var(--y);color:var(--yfg);border:2px solid var(--k);border-radius:16px;padding:4px 10px;text-decoration:none;font-size:13px}.sec{margin-top:16px;scroll-margin-top:70px}.sec .ver{font-size:13px}.dica{margin:0;font-size:13px}form.plain{display:block}</style>
+button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(--r);min-height:1.2em}.menu{position:sticky;top:0;background:var(--c);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:5;border-bottom:2px solid var(--k);margin-bottom:12px}.menu a{color:var(--yfg);background:var(--y);color:var(--yfg);border:2px solid var(--k);border-radius:16px;padding:4px 10px;text-decoration:none;font-size:13px}.sec{margin-top:16px;scroll-margin-top:70px}.sec .ver{font-size:13px}.dica{margin:0;font-size:13px}form.plain{display:block}.lb{display:block}.lb>span{display:block;font-weight:700;font-size:14px;margin:2px 0 4px}.lb>input,.lb>textarea,.lb>div{width:100%}</style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Silkscreen&display=swap" rel="stylesheet">
 </head><body>
 <header><img src="logo-claro.png" class="logo" alt=""><nav><a href="index.html">Ver loja</a><a href="#" id="sair" hidden>Sair</a></nav></header>
@@ -18,11 +18,11 @@ button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(-
 <section id="painel" hidden>
 <nav class="menu" id="menu"><b>Ir para:</b> <a href="#s-pecas">Peças</a><a href="#s-inicio">Início</a><a href="#s-vitrine">Vitrine</a><a href="#s-sobre">Sobre mim</a><a href="#s-enc">Encomenda</a><a href="#s-contato">Contato (WhatsApp, Instagram)</a><a href="#s-rodape">Rodapé</a><a href="#s-senha">Minha senha</a> <a href="index.html" target="_blank">Ver a loja ↗</a></nav>
 <div id="s-pecas"><h2 id="tit">Nova peça</h2>
-<form class="f" id="fp"><input id="nome" placeholder="Nome da peça" required><textarea id="desc" rows="2" placeholder="Descrição"></textarea>
-<input id="preco" type="number" step="0.01" min="0" placeholder="Preço (ex: 8,00)"><input id="estoque" type="number" min="0" step="1" placeholder="Quantidade em estoque" required><input id="tema" list="temas" placeholder="Tema (ex: Bichinhos)"><datalist id="temas"></datalist>
-<label>Foto: <input id="foto" type="file" accept="image/*"></label><img id="prev" alt="" style="max-width:140px;display:none;border-radius:8px">
+<form class="f" id="fp"><input id="nome" data-label="Nome da peça" placeholder="Ex.: Chaveiro coração pixel" required><textarea id="desc" rows="2" data-label="Descrição" placeholder="Ex.: Chaveiro de coração em pixel art, 5 cm"></textarea>
+<input id="preco" type="number" step="0.01" min="0" data-label="Preço (R$)" placeholder="Ex.: 8.00"><input id="estoque" type="number" min="0" step="1" data-label="Quantidade em estoque" placeholder="Ex.: 5" required><input id="tema" list="temas" data-label="Tema (cria o filtro na loja)" placeholder="Ex.: Bichinhos"><datalist id="temas"></datalist>
+<label class="lb"><span>Foto da peça</span> <input id="foto" type="file" accept="image/*"></label><img id="prev" alt="" style="max-width:140px;display:none;border-radius:8px">
 <div class="row"><label><input type="checkbox" id="disp" checked> Disponível</label><label><input type="checkbox" id="promo"> 🏷️ Promoção (mostra a faixa PROMOÇÃO na foto)</label><label><input type="checkbox" id="dest"> Destaque</label></div>
-<input id="orig" type="number" step="0.01" min="0" placeholder="Preço antigo (opcional, aparece riscado na promoção)">
+<input id="orig" type="number" step="0.01" min="0" data-label="Preço antigo (opcional, aparece riscado na promoção)" placeholder="Ex.: 10.00">
 <div class="row"><button class="pri" id="salvar">Salvar peça</button><button type="button" id="cancel" hidden>Cancelar edição</button></div></form>
 <p id="msg"></p><h2>Minhas peças</h2><div id="lista"></div></div>
 <form id="fc" class="plain">
