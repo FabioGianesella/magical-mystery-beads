@@ -30,5 +30,15 @@
 <li>Abra este site no <b>Chrome</b>.</li><li>Clique no ícone de <b>instalar</b> (um monitor com uma seta) no fim da barra de endereço, ou nos três pontinhos > <b>"Salvar e compartilhar" > "Instalar Magical Mystery Beads"</b>.</li>
 <li>Confirme em <b>"Instalar"</b>. Ele abre em janela própria e fica no menu Iniciar, na área de trabalho ou no Dock.</li></ol></details></div></section>
 <footer>© Magical Mystery Beads · <span id="rodape">Pagamento por Pix · Entrega na escola ou pelos Correios</span> <span id="insta"></span> · <a href="admin.html" style="color:inherit">Área da loja (entrar)</a> · <a href="privacidade.html" style="color:inherit">Privacidade</a></footer>
+<div id="pedido" class="modal" role="dialog" aria-modal="true" aria-labelledby="oNome" hidden><div class="mbox">
+<button type="button" id="oFechar" class="x" aria-label="Fechar">✕</button>
+<h2 id="oNome"></h2><p class="mq">Como você quer receber?</p>
+<label class="opt"><input type="radio" name="ent" value="escola" checked><span><b>Entrega na escola da Lu</b><br><em>Grátis</em></span></label>
+<label class="opt"><input type="radio" name="ent" value="aracaju"><span><b>Entrega na Grande Aracaju</b><br><em id="oAr"></em></span></label>
+<label class="opt"><input type="radio" name="ent" value="correios"><span><b>Correios (todo o Brasil)</b><br><em>Informe o CEP e calcule o frete</em></span></label>
+<div id="oCorBox" hidden class="corbox"><div class="frete"><input id="oCep" inputmode="numeric" maxlength="9" placeholder="00000-000" aria-label="CEP"><button type="button" id="oCalc" class="btn">Calcular</button></div><div id="oCorRes" class="small"></div></div>
+<p id="oTotal" class="total"></p>
+<a id="oSend" class="btn" target="_blank" rel="noopener" href="#">Enviar pedido pelo WhatsApp</a>
+</div></div>
 <script src="config.js"></script><script src="app.js"></script><script src="pwa.js"></script>
 </body></html>

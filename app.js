@@ -28,13 +28,13 @@ Promise.all([get('config','select=*').catch(()=>[]),get('pecas','select=*&order=
  const f=$('filtros'),g=$('grade');
  function draw(){f.innerHTML=temas.map(t=>`<button class="${t==at?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
   const l=rows.filter(p=>at=='Todos'||p.tema==at);
-  g.innerHTML=l.length?l.map(p=>{
+  window.__l=l;g.innerHTML=l.length?l.map((p,i)=>{
    const pr=p.preco==null?'':(p.promo&&p.orig?`<s class="de">${money(p.orig)}</s> `:'')+money(p.preco);
    const est=p.disp&&p.est!=null&&p.est<=3?`<small class="est">Restam ${p.est}</small>`:'';
    return `<article class="card ${p.disp?'':'esg'}"><div class="ph">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">`:'📿'}${p.promo&&p.disp?'<span class="flag">PROMOÇÃO</span>':''}</div>
    <div class="b"><span class="tag">${esc(p.tema)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="preco">${pr}</div>${est}
-   ${p.disp?`<a class="btn" target="_blank" rel="noopener" href="${zap(msgPeca(p))}">Quero essa!</a>`:'<span class="btn off">Esgotado</span>'}</div></article>`}).join(''):'<p>Nenhuma peça aqui ainda.</p>'}
- f.onclick=e=>{if(e.target.dataset.t){at=e.target.dataset.t;draw()}};draw()}).catch(()=>{$('grade').innerHTML='<p>Não consegui carregar as peças agora.</p>'});
+   ${p.disp?`<button type="button" class="btn" data-q="${i}">Quero essa!</button>`:'<span class="btn off">Esgotado</span>'}</div></article>`}).join(''):'<p>Nenhuma peça aqui ainda.</p>'}
+ f.onclick=e=>{if(e.target.dataset.t){at=e.target.dataset.t;draw()}};g.onclick=e=>{const q=e.target.closest('[data-q]');if(q)abrirPedido(window.__l[+q.dataset.q])};draw()}).catch(()=>{$('grade').innerHTML='<p>Não consegui carregar as peças agora.</p>'});
 
 // ---- Frete por CEP (estimativa por região; valores editáveis no painel)
 const FD={frete_mostrar:'1',frete_local:'15',frete_ne:'18',frete_n:'28',frete_co:'26',frete_se:'24',frete_s:'28',frete_aviso:'Valor estimado (PAC). O valor final é confirmado com você no WhatsApp.'};
@@ -55,3 +55,40 @@ $('fFrete').onsubmit=async e=>{e.preventDefault();const r=$('freteRes');const ce
   <a class="btn" target="_blank" rel="noopener" href="${zap(msg)}">Confirmar no WhatsApp</a>
   <a class="lnk" target="_blank" rel="noopener" href="https://www2.correios.com.br/sistemas/precosprazos/">Ver no site dos Correios ↗</a>`
  }catch(_){r.innerHTML='Não encontrei esse CEP. Confira os números e tente de novo.'}};
+
+// ---- Pedido: janela com opções de entrega
+const FD2={frete_aracaju:'10'};const num=v=>{const n=Number(String(v).replace(',','.'));return isNaN(n)?null:n};
+let PD=null,ENT='escola',COR=null;
+function msgPedido(){const p=PD,L=[(C.mensagem_pedido||'Oi! Quero a peça:').trim(),'','*'+p.nome+'*'];
+ if(p.desc)L.push(p.desc);L.push('Tema: '+p.tema);if(p.preco!=null)L.push('Preço: '+money(p.preco)+(p.promo&&p.orig?' (promoção, de '+money(p.orig)+')':''));
+ if(p.foto)L.push('','Foto: '+p.foto);
+ let fr=0,txt;
+ if(ENT==='escola'){txt='Entrega na escola da Lu (grátis)'}
+ else if(ENT==='aracaju'){fr=num(cfg2('frete_aracaju'))||0;txt='Entrega na Grande Aracaju ('+money(fr)+')'}
+ else{fr=COR?COR.v:0;txt=COR?'Correios para o CEP '+COR.cep+' ('+COR.local+'), frete estimado '+money(fr):'Correios (CEP a informar)'}
+ L.push('','*Entrega:* '+txt);if(p.preco!=null)L.push('*Total estimado:* '+money(Number(p.preco)+fr));
+ L.push('','Pode confirmar se está disponível?');return L.join('\n')}
+const cfg2=k=>(C[k]!=null&&C[k]!==''?C[k]:FD2[k]);
+function pedidoUI(){const ar=num(cfg2('frete_aracaju'))||0;
+ $('oAr').textContent=money(ar);
+ $('oCorBox').hidden=ENT!=='correios';
+ const ok=ENT!=='correios'||COR;$('oSend').classList.toggle('off',!ok);
+ $('oSend').href=ok?zap(msgPedido()):'#';
+ const p=PD;let fr=ENT==='aracaju'?ar:(ENT==='correios'&&COR?COR.v:0);
+ $('oTotal').textContent=p.preco!=null?('Total estimado: '+money(Number(p.preco)+fr)):''}
+function abrirPedido(p){PD=p;ENT='escola';COR=null;$('oNome').textContent=p.nome;$('oCep').value='';$('oCorRes').textContent='';
+ document.querySelector('input[name=ent][value=escola]').checked=true;pedidoUI();$('pedido').hidden=false;document.body.style.overflow='hidden';$('oSend').focus()}
+function fechar(){$('pedido').hidden=true;document.body.style.overflow=''}
+$('pedido').onclick=e=>{if(e.target.id==='pedido'||e.target.id==='oFechar')fechar()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pedido').hidden)fechar()});
+document.querySelectorAll('input[name=ent]').forEach(r=>r.onchange=()=>{ENT=r.value;pedidoUI()});
+$('oSend').onclick=e=>{if($('oSend').classList.contains('off'))e.preventDefault()};
+$('oCep').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;COR=null;$('oCorRes').textContent='';pedidoUI()};
+$('oCalc').onclick=async()=>{const cep=$('oCep').value.replace(/\D/g,'');const r=$('oCorRes');if(cep.length!==8){r.textContent='Digite um CEP com 8 números.';return}
+ r.textContent='Consultando…';
+ try{const d=await fetch('https://viacep.com.br/ws/'+cep+'/json/').then(x=>x.json());if(d.erro)throw 0;
+  const reg=Object.keys(REG).find(k=>REG[k].includes(d.uf));const v=num(d.uf===ORIGEM?cfg('frete_local'):cfg('frete_'+reg.toLowerCase()));
+  const local=[d.localidade,d.uf].filter(Boolean).join('/');
+  if(v==null){r.textContent='Não consegui estimar. Confirme pelo WhatsApp.';COR={v:0,cep:$('oCep').value,local};}else{COR={v,cep:$('oCep').value,local};
+  r.innerHTML=`${esc(local)}: frete estimado <b>${money(v)}</b><br><small>${esc(cfg('frete_aviso'))}</small>`}
+  pedidoUI()}catch(_){COR=null;r.textContent='Não encontrei esse CEP. Confira e tente de novo.';pedidoUI()}};

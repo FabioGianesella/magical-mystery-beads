@@ -36,3 +36,11 @@ header{color:var(--hdfg)}
 .frete{display:flex;gap:8px;flex-wrap:wrap}.frete input{padding:10px 12px;border:2px solid var(--k);border-radius:8px;font:inherit;max-width:200px}
 .freteRes{margin-top:12px;background:var(--card);color:var(--k);border:2px solid var(--k);border-radius:12px;padding:12px 16px;line-height:1.6}
 .freteRes .btn{margin:6px 8px 0 0}.lnk{font-size:14px}
+
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--c);color:var(--k);border:3px solid var(--k);border-radius:16px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:22px 18px 18px}
+.mbox h2{margin:0 36px 4px 0;font-size:24px}.mq{margin:4px 0 12px}.x{position:absolute;top:10px;right:10px;border:2px solid var(--k);background:var(--card);color:var(--k);border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:2px solid var(--k);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}.opt input{margin-top:5px;accent-color:#D7263D}.opt em{color:var(--r);font-style:normal;font-weight:700}
+.opt:has(input:checked){border-color:#D7263D;box-shadow:0 0 0 2px #D7263D}
+.corbox{margin:4px 0 8px}.corbox .frete{margin-bottom:6px}.small{font-size:14px;min-height:20px}.total{font-family:Silkscreen,monospace;color:var(--r);margin:10px 0}
+#oSend{display:block;width:100%}#oSend.off{background:#888;pointer-events:none}
