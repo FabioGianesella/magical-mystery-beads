@@ -46,3 +46,12 @@ async function cfgLoad(){const {data}=await sb.from('config').select('*');(data|
 $('fc').onsubmit=async e=>{e.preventDefault();$('salvarc').disabled=true;$('msgc').textContent='Salvando…';
  const rows=[...document.querySelectorAll('#fc [data-k]')].map(el=>({chave:el.dataset.k,valor:el.type==='checkbox'?(el.checked?'1':'0'):el.value.trim()}));
  const {error}=await sb.from('config').upsert(rows);$('msgc').textContent=error?'Erro: '+error.message:'Textos salvos! Já aparecem no site.';$('salvarc').disabled=false};
+
+// Olhinho para mostrar/ocultar senha
+document.querySelectorAll('input[type=password]').forEach(inp=>{
+ const w=document.createElement('div');w.style.cssText='position:relative;display:block';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+ inp.style.paddingRight='44px';
+ const b=document.createElement('button');b.type='button';b.textContent='👁️';b.title='Mostrar senha';b.setAttribute('aria-label','Mostrar senha');
+ b.style.cssText='position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:6px 8px;font-size:18px;cursor:pointer';
+ b.onclick=()=>{const v=inp.type==='password';inp.type=v?'text':'password';b.textContent=v?'🙈':'👁️';b.title=v?'Ocultar senha':'Mostrar senha'};
+ w.appendChild(b)});
