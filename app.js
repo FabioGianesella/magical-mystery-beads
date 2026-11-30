@@ -134,4 +134,10 @@ function aplicaDeco(){const k=C.deco;if(!k||!DECO[k])return;const d=DECO[k];docu
  const bar=document.createElement('div');bar.id='decoBar';bar.textContent=(C.deco_faixa&&C.deco_faixa.trim())||d.f;document.body.insertBefore(bar,document.body.firstChild);
  const fx=document.createElement('div');fx.id='decoFx';fx.setAttribute('aria-hidden','true');
  for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=d.e[i%d.e.length];s.style.left=(i*6.4+Math.random()*4)+'%';s.style.fontSize=(16+Math.random()*14)+'px';s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*14)+'s';fx.appendChild(s)}
- document.body.appendChild(fx)}
+ document.body.appendChild(fx);
+ let pts=0,rec=0;try{rec=+localStorage.getItem('decoRec')||0}catch(e){}
+ const pb=document.createElement('div');pb.id='decoPts';pb.setAttribute('aria-live','off');document.body.appendChild(pb);
+ const show=()=>{pb.innerHTML='🎯 '+pts+'<small>recorde '+rec+'</small>'};show();
+ fx.addEventListener('click',e=>{const s=e.target.closest('span');if(!s||s.classList.contains('pop'))return;
+  pts++;if(pts>rec){rec=pts;try{localStorage.setItem('decoRec',rec)}catch(x){}}show();
+  s.classList.add('pop');setTimeout(()=>{s.classList.remove('pop');s.style.left=(Math.random()*94)+'%'},1200)})}
