@@ -75,3 +75,10 @@ document.getElementById('exportar').onclick=()=>{const q=v=>'"'+String(v==null?'
  const lin=pecas.map(p=>[p.nome,p.descricao,p.preco,p.tema,p.estoque,p.promocao?'Sim':'Não',p.preco_original,p.destaque?'Sim':'Não',p.disponivel?'Sim':'Não',p.foto_url].map(q).join(','));
  const blob=new Blob(['\ufeff'+[cab.map(q).join(','),...lin].join('\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pecas-'+new Date().toISOString().slice(0,10)+'.csv';a.click()};
+
+;(function(){const E={'':['🎉','✨','💖','🛍️','📿','🎁'],natal:['🎄','🎅','🎁','⭐','❄️','⛄','🔔','🦌','🕯️','🧦'],pascoa:['🐰','🥚','🐣','🌷','🍫','🌸','🧺','🐇'],carnaval:['🎭','🎉','🎊','🥁','🎶','🌈','💃','🪇'],junina:['🌽','🔥','🎈','🎆','🤠','🪗','🍲','🌾'],halloween:['🎃','🦇','👻','🕸️','🕷️','💀','🧙','🍬'],namorados:['💖','💘','💕','💌','🌹','😍','💝','🧸']};
+const sel=document.querySelector('[data-k=deco]'),inp=document.querySelector('[data-k=deco_faixa]'),pal=document.getElementById('emoPal');if(!sel||!inp||!pal)return;
+function draw(){pal.innerHTML=(E[sel.value]||E['']).map(e=>'<button type="button" class="emo">'+e+'</button>').join('')}
+sel.addEventListener('change',draw);draw();
+pal.addEventListener('click',e=>{const b=e.target.closest('.emo');if(!b)return;const s=inp.selectionStart??inp.value.length,t=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.textContent+inp.value.slice(t);const p=s+b.textContent.length;inp.focus();try{inp.setSelectionRange(p,p)}catch(x){}});
+new MutationObserver(draw).observe(sel,{attributes:true});setInterval(()=>{if(pal.dataset.v!==sel.value){pal.dataset.v=sel.value;draw()}},500)})();

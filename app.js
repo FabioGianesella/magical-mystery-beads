@@ -133,11 +133,12 @@ const DECO={natal:{f:'🎄 Feliz Natal! Presenteie com peças feitas à mão �
 function aplicaDeco(){const k=C.deco;if(!k||!DECO[k])return;const d=DECO[k];document.documentElement.setAttribute('data-deco',k);
  const bar=document.createElement('div');bar.id='decoBar';bar.textContent=(C.deco_faixa&&C.deco_faixa.trim())||d.f;document.body.insertBefore(bar,document.body.firstChild);
  const fx=document.createElement('div');fx.id='decoFx';fx.setAttribute('aria-hidden','true');
- for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=d.e[i%d.e.length];if(i%8==3){s.textContent='🌟';s.dataset.r='1';s.style.fontSize='34px'}s.style.left=(i*6.4+Math.random()*4)+'%';if(!s.dataset.r)s.style.fontSize=(22+Math.random()*14)+'px';s.style.animationDuration=(9+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*14)+'s';fx.appendChild(s)}
+ const N=innerWidth<600?12:20;for(let i=0;i<N;i++){const s=document.createElement('span');s.textContent=d.e[i%d.e.length];if(i%8==3){s.textContent='🌟';s.dataset.r='1';s.style.fontSize='46px'}s.style.left=(i*(95/N)+Math.random()*3)+'%';if(!s.dataset.r)s.style.fontSize=(32+Math.random()*10)+'px';s.style.animationDuration=(11+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*14)+'s';fx.appendChild(s)}
  document.body.appendChild(fx);
  let pts=0,rec=0;try{rec=+localStorage.getItem('decoRec')||0}catch(e){}
  const pb=document.createElement('div');pb.id='decoPts';pb.setAttribute('aria-live','off');document.body.appendChild(pb);
  const show=()=>{pb.innerHTML='🎯 '+pts+'<small>recorde '+rec+'</small>'};show();
- fx.addEventListener('click',e=>{const s=e.target.closest('span');if(!s||s.classList.contains('pop'))return;
+ const hint=document.createElement('div');hint.id='decoHint';hint.textContent='🎮 Toque nos itens que caem e ganhe pontos! 🌟 vale 5';document.body.appendChild(hint);setTimeout(()=>{hint.style.opacity=0;setTimeout(()=>hint.remove(),700)},6000);
+ fx.addEventListener('pointerdown',e=>{const s=e.target.closest('span');if(!s||s.classList.contains('pop'))return;
   pts+=s.dataset.r?5:1;if(pts>rec){rec=pts;try{localStorage.setItem('decoRec',rec)}catch(x){}}show();
   s.classList.add('pop');setTimeout(()=>{s.classList.remove('pop');s.style.left=(Math.random()*94)+'%'},1200)})}
