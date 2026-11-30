@@ -1,23 +1,31 @@
-:root{--r:#D7263D;--k:#1A1A1D;--c:#FFF8F0;--p:#F8C8D4;--a:#BFD7EA;--l:#D9C8F0;--y:#FBEAB0}
+:root{--r:#D7263D;--k:#1A1A1D;--c:#FFF8F0;--p:#F8C8D4;--a:#BFD7EA;--l:#D9C8F0;--y:#FBEAB0;--card:#fff;--hd:#1A1A1D;--hdfg:#FFF8F0;--hero:#F8C8D4;--herofg:#1A1A1D;--tagfg:#1A1A1D;--yfg:#1A1A1D;--link:#D7263D}
+:root[data-theme=dark]{--k:#F3ECE4;--c:#161618;--card:#222226;--hd:#0C0C0D;--hdfg:#FFF8F0;--hero:#3A1F27;--herofg:#F3ECE4;--l:#3B3350;--a:#2F4558;--tagfg:#F3ECE4;--y:#4A4222;--yfg:#F3ECE4;--r:#F0505F;--link:#F0505F;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--c);color:var(--k);font-family:system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--k)}
-.logo{height:56px;background:var(--c);border-radius:8px;padding:4px}
-nav a{color:var(--c);margin-left:16px;text-decoration:none;font-family:Silkscreen,monospace;font-size:14px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--hd)}
+.logo{height:56px;background:#FFF8F0;border-radius:8px;padding:4px}
+nav a{color:var(--hdfg);margin-left:16px;text-decoration:none;font-family:Silkscreen,monospace;font-size:14px}
 section{max-width:1000px;margin:0 auto;padding:24px 16px}
-.hero{text-align:center;background:var(--p);max-width:none}
+.hero{text-align:center;color:var(--herofg);background:var(--hero);max-width:none}
 h1,h2{font-family:'DM Serif Display',serif;font-style:italic}
 #filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-#filtros button{border:2px solid var(--k);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-family:Silkscreen,monospace}
+#filtros button{border:2px solid var(--k);background:var(--card);color:var(--k);border-radius:20px;padding:6px 14px;cursor:pointer;font-family:Silkscreen,monospace}
 #filtros button.on{background:var(--r);color:#fff;border-color:var(--r)}
 #grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:#fff;border:2px solid var(--k);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:var(--card);color:var(--k);border:2px solid var(--k);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{aspect-ratio:1;background:var(--l);display:flex;align-items:center;justify-content:center;font-size:40px}
 .card img{width:100%;height:100%;object-fit:cover}
 .card .b{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:17px}.card p{margin:0;font-size:14px}.preco{font-family:Silkscreen,monospace;color:var(--r);font-size:18px}
-.tag{font-size:12px;background:var(--a);border-radius:10px;padding:2px 8px;align-self:flex-start}
+.tag{font-size:12px;color:var(--tagfg);background:var(--a);border-radius:10px;padding:2px 8px;align-self:flex-start}
 .esg{opacity:.6}.btn{display:inline-block;background:var(--r);color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;text-align:center;margin-top:auto;font-family:Silkscreen,monospace}
-.btn.off{background:#888}footer{text-align:center;padding:24px;background:var(--k);color:var(--c);font-size:13px}
+.btn.off{background:#888}footer{text-align:center;padding:24px;background:var(--hd);color:var(--hdfg);font-size:13px}
 .card .ph{position:relative;overflow:hidden}
 .flag{position:absolute;top:18px;left:-42px;background:var(--r);color:#fff;font-family:Silkscreen,monospace;font-size:13px;padding:5px 48px;transform:rotate(-45deg);box-shadow:0 2px 4px #0004;letter-spacing:1px}
-.de{color:#777;font-size:14px}.est{color:var(--r)}
+.de{color:#8a8a8a;font-size:14px}.est{color:var(--r)}
+
+.card .btn,.flag,#filtros button.on{color:#fff}
+#filtros button.on{background:#D7263D;border-color:#D7263D}.btn,.flag{background:#D7263D}
+a{color:var(--link)}nav a,footer a,.btn{color:inherit}.btn{color:#fff}
+#tema{background:transparent;border:2px solid var(--hdfg);color:var(--hdfg);border-radius:20px;padding:4px 10px;cursor:pointer;font-size:16px;margin-left:16px}
+input,textarea,select{background:var(--card);color:var(--k)}
+header{color:var(--hdfg)}
