@@ -13,7 +13,8 @@ button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(-
 <header><img src="logo-claro.png" class="logo" alt=""><nav><a href="index.html">Ver loja</a><a href="#" id="sair" hidden>Sair</a></nav></header>
 <section id="login"><h2>Entrar</h2>
 <form class="f" id="fl"><input type="email" id="em" placeholder="seu e-mail" required autocomplete="username"><input type="password" id="pw" placeholder="sua senha" required autocomplete="current-password"><button class="pri">Entrar</button>
-<a href="#" id="esqueci" style="font-size:14px">Esqueci a senha (receber link por e-mail)</a></form></section>
+<a href="#" id="esqueci" style="font-size:14px">Esqueci a senha (criar uma nova)</a></form></section>
+<section id="novasenha" hidden><h2>Criar nova senha</h2><form class="f" id="fs"><input type="password" id="ns" minlength="8" placeholder="nova senha (mínimo 8 caracteres)" required autocomplete="new-password"><button class="pri">Salvar nova senha</button></form><p id="msgs" style="color:var(--r)"></p></section>
 <section id="painel" hidden><h2 id="tit">Nova peça</h2>
 <form class="f" id="fp"><input id="nome" placeholder="Nome da peça" required><textarea id="desc" rows="2" placeholder="Descrição"></textarea>
 <input id="preco" type="number" step="0.01" min="0" placeholder="Preço (ex: 8,00)"><input id="estoque" type="number" min="0" step="1" placeholder="Quantidade em estoque" required><input id="tema" list="temas" placeholder="Tema (ex: Bichinhos)"><datalist id="temas"></datalist>
@@ -21,7 +22,8 @@ button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(-
 <div class="row"><label><input type="checkbox" id="disp" checked> Disponível</label><label><input type="checkbox" id="promo"> 🏷️ Promoção (mostra a faixa PROMOÇÃO na foto)</label><label><input type="checkbox" id="dest"> Destaque</label></div>
 <input id="orig" type="number" step="0.01" min="0" placeholder="Preço antigo (opcional, aparece riscado na promoção)">
 <div class="row"><button class="pri" id="salvar">Salvar peça</button><button type="button" id="cancel" hidden>Cancelar edição</button></div></form>
-<p id="msg"></p><h2>Minhas peças</h2><div id="lista"></div><h2>Textos e configurações do site</h2>
+<p id="msg"></p><h2>Minhas peças</h2><div id="lista"></div><h2>Minha senha</h2><form class="f" id="fs2"><input type="password" id="ns2" minlength="8" placeholder="nova senha (mínimo 8 caracteres)" autocomplete="new-password" required><button class="pri">Trocar minha senha</button></form><p id="msgs2" style="color:var(--r)"></p>
+<h2>Textos e configurações do site</h2>
 <form class="f" id="fc">
 <b>Início</b><input data-k="hero_titulo" placeholder="Título do início"><textarea data-k="hero_texto" rows="2" placeholder="Texto do início"></textarea>
 <b>Vitrine</b><input data-k="pecas_titulo" placeholder="Título da vitrine (opcional)">

@@ -5,8 +5,12 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&g
 $('fl').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
  if(error)alert('Não deu certo: e-mail ou senha incorretos.');else location.reload()};
 $('esqueci').onclick=async e=>{e.preventDefault();const em=$('em').value.trim();if(!em)return alert('Digite o seu e-mail no campo acima primeiro.');
- const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.href.split('#')[0]}});
- alert(error?'Erro: '+error.message:'Pronto! Abra o seu e-mail e clique no link para entrar.')};
+ const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});
+ alert(error?'Erro: '+error.message:'Pronto! Se este e-mail tem cadastro, chegará um link para criar a nova senha.')};
+async function trocar(inp,out){const {error}=await sb.auth.updateUser({password:$(inp).value});$(out).textContent=error?'Erro: '+error.message:'Senha alterada!';if(!error)$(inp).value=''; return !error}
+$('fs').onsubmit=async e=>{e.preventDefault();if(await trocar('ns','msgs'))setTimeout(()=>{history.replaceState(null,'',location.pathname);location.reload()},1200)};
+$('fs2').onsubmit=async e=>{e.preventDefault();trocar('ns2','msgs2')};
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){$('login').hidden=true;$('painel').hidden=true;$('novasenha').hidden=false;window.__rec=true}});
 $('sair').onclick=async e=>{e.preventDefault();await sb.auth.signOut();location.reload()};
 $('foto').onchange=()=>{const f=$('foto').files[0];$('prev').style.display=f?'block':'none';if(f)$('prev').src=URL.createObjectURL(f)};
 async function carregar(){const {data}=await sb.from('pecas').select('*').order('criado_em',{ascending:false});pecas=data||[];
@@ -31,7 +35,7 @@ $('fp').onsubmit=async e=>{e.preventDefault();$('salvar').disabled=true;msg('Sal
    tema:$('tema').value.trim()||'Outros',estoque:parseInt($('estoque').value||'0',10),promocao:$('promo').checked,preco_original:$('orig').value===''?null:Number($('orig').value),foto_url:url,disponivel:$('disp').checked,destaque:$('dest').checked};
   const {error}=edit?await sb.from('pecas').update(row).eq('id',edit):await sb.from('pecas').insert(row);if(error)throw error;
   msg('Peça salva!');limpar();await carregar()}catch(err){msg('Erro: '+err.message)}$('salvar').disabled=false};
-(async()=>{const {data:{session}}=await sb.auth.getSession();if(!session)return;
+(async()=>{await new Promise(r=>setTimeout(r,400));if(window.__rec)return;const {data:{session}}=await sb.auth.getSession();if(!session)return;
  $('login').hidden=true;$('painel').hidden=false;$('sair').hidden=false;
  const {data:ok}=await sb.rpc('is_admin');
  if(!ok){$('painel').innerHTML='<p>Este e-mail não tem permissão para editar a loja.</p>';return}
