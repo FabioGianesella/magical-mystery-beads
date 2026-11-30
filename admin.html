@@ -7,7 +7,7 @@ input,textarea,select{padding:8px;border:2px solid var(--k);border-radius:8px;fo
 .item{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--k);border-radius:12px;padding:8px;margin-bottom:8px}
 .item img,.item .ph2{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--l)}.item div.t{flex:1}
 button{cursor:pointer;border:2px solid var(--k);background:var(--y);border-radius:8px;padding:8px 12px;font-family:Silkscreen,monospace}
-button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(--r);min-height:1.2em}</style>
+button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(--r);min-height:1.2em}.menu{position:sticky;top:0;background:var(--c);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:5;border-bottom:2px solid var(--k);margin-bottom:12px}.menu a{background:var(--y);border:2px solid var(--k);border-radius:16px;padding:4px 10px;text-decoration:none;color:var(--k);font-size:13px}.sec{margin-top:16px;scroll-margin-top:70px}.sec .ver{font-size:13px}.dica{margin:0;font-size:13px}form.plain{display:block}</style>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Silkscreen&display=swap" rel="stylesheet">
 </head><body>
 <header><img src="logo-claro.png" class="logo" alt=""><nav><a href="index.html">Ver loja</a><a href="#" id="sair" hidden>Sair</a></nav></header>
@@ -15,24 +15,25 @@ button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(-
 <form class="f" id="fl"><input type="email" id="em" placeholder="seu e-mail" required autocomplete="username"><input type="password" id="pw" placeholder="sua senha" required autocomplete="current-password"><button class="pri">Entrar</button>
 <a href="#" id="esqueci" style="font-size:14px">Esqueci a senha (criar uma nova)</a></form></section>
 <section id="novasenha" hidden><h2>Criar nova senha</h2><form class="f" id="fs"><input type="password" id="ns" minlength="8" placeholder="nova senha (mínimo 8 caracteres)" required autocomplete="new-password"><button class="pri">Salvar nova senha</button></form><p id="msgs" style="color:var(--r)"></p></section>
-<section id="painel" hidden><h2 id="tit">Nova peça</h2>
+<section id="painel" hidden>
+<nav class="menu" id="menu"><b>Ir para:</b> <a href="#s-pecas">Peças</a><a href="#s-inicio">Início</a><a href="#s-vitrine">Vitrine</a><a href="#s-sobre">Sobre mim</a><a href="#s-enc">Encomenda</a><a href="#s-contato">Contato (WhatsApp, Instagram)</a><a href="#s-rodape">Rodapé</a><a href="#s-senha">Minha senha</a> <a href="index.html" target="_blank">Ver a loja ↗</a></nav>
+<div id="s-pecas"><h2 id="tit">Nova peça</h2>
 <form class="f" id="fp"><input id="nome" placeholder="Nome da peça" required><textarea id="desc" rows="2" placeholder="Descrição"></textarea>
 <input id="preco" type="number" step="0.01" min="0" placeholder="Preço (ex: 8,00)"><input id="estoque" type="number" min="0" step="1" placeholder="Quantidade em estoque" required><input id="tema" list="temas" placeholder="Tema (ex: Bichinhos)"><datalist id="temas"></datalist>
 <label>Foto: <input id="foto" type="file" accept="image/*"></label><img id="prev" alt="" style="max-width:140px;display:none;border-radius:8px">
 <div class="row"><label><input type="checkbox" id="disp" checked> Disponível</label><label><input type="checkbox" id="promo"> 🏷️ Promoção (mostra a faixa PROMOÇÃO na foto)</label><label><input type="checkbox" id="dest"> Destaque</label></div>
 <input id="orig" type="number" step="0.01" min="0" placeholder="Preço antigo (opcional, aparece riscado na promoção)">
 <div class="row"><button class="pri" id="salvar">Salvar peça</button><button type="button" id="cancel" hidden>Cancelar edição</button></div></form>
-<p id="msg"></p><h2>Minhas peças</h2><div id="lista"></div><h2>Minha senha</h2><form class="f" id="fs2"><input type="password" id="ns2" minlength="8" placeholder="nova senha (mínimo 8 caracteres)" autocomplete="new-password" required><button class="pri">Trocar minha senha</button></form><p id="msgs2" style="color:var(--r)"></p>
-<h2>Textos e configurações do site</h2>
-<form class="f" id="fc">
-<b>Início</b><input data-k="hero_titulo" placeholder="Título do início"><textarea data-k="hero_texto" rows="2" placeholder="Texto do início"></textarea>
-<b>Vitrine</b><input data-k="pecas_titulo" placeholder="Título da vitrine (opcional)">
-<b>Sobre mim</b><label><input type="checkbox" data-k="sobre_mostrar"> Mostrar esta seção</label><input data-k="sobre_titulo" placeholder="Título"><textarea data-k="sobre_texto" rows="3" placeholder="Texto"></textarea>
-<b>Encomenda personalizada</b><label><input type="checkbox" data-k="enc_mostrar"> Mostrar esta seção</label><input data-k="enc_titulo" placeholder="Título"><textarea data-k="enc_texto" rows="2" placeholder="Texto"></textarea><input data-k="enc_botao" placeholder="Texto do botão">
-<b>Contato</b><input data-k="whatsapp" placeholder="WhatsApp com DDI e DDD, só números (ex: 5579999999999)"><input data-k="instagram" placeholder="Instagram (opcional, ex: @minhaloja)"><input data-k="mensagem_pedido" placeholder="Mensagem do pedido no WhatsApp">
-<b>Rodapé</b><input data-k="rodape" placeholder="Texto do rodapé">
-<p style="margin:0;font-size:13px">Os temas/categorias são criados ao preencher o campo "Tema" de cada peça.</p>
-<button class="pri" id="salvarc">Salvar textos do site</button></form><p id="msgc" style="color:var(--r)"></p>
+<p id="msg"></p><h2>Minhas peças</h2><div id="lista"></div></div>
+<form id="fc" class="plain">
+<div class="f sec" id="s-inicio"><h2>Início (topo do site)</h2><a href="index.html#" target="_blank" class="ver">Ver esta área no site ↗</a><input data-k="hero_titulo" placeholder="Título do início"><textarea data-k="hero_texto" rows="2" placeholder="Texto do início"></textarea><button class="pri">Salvar</button></div>
+<div class="f sec" id="s-vitrine"><h2>Vitrine de peças</h2><a href="index.html#pecas" target="_blank" class="ver">Ver esta área no site ↗</a><input data-k="pecas_titulo" placeholder="Título da vitrine (opcional)"><p class="dica">Os temas (filtros) nascem do campo "Tema" de cada peça, na seção Peças acima.</p><button class="pri">Salvar</button></div>
+<div class="f sec" id="s-sobre"><h2>Sobre mim</h2><a href="index.html#sobre" target="_blank" class="ver">Ver esta área no site ↗</a><label><input type="checkbox" data-k="sobre_mostrar"> Mostrar esta seção</label><input data-k="sobre_titulo" placeholder="Título"><textarea data-k="sobre_texto" rows="3" placeholder="Texto"></textarea><button class="pri">Salvar</button></div>
+<div class="f sec" id="s-enc"><h2>Encomenda personalizada</h2><a href="index.html#encomenda" target="_blank" class="ver">Ver esta área no site ↗</a><label><input type="checkbox" data-k="enc_mostrar"> Mostrar esta seção</label><input data-k="enc_titulo" placeholder="Título"><textarea data-k="enc_texto" rows="2" placeholder="Texto"></textarea><input data-k="enc_botao" placeholder="Texto do botão"><button class="pri">Salvar</button></div>
+<div class="f sec" id="s-contato"><h2>Contato e pedidos</h2><a href="index.html#pecas" target="_blank" class="ver">Ver o botão "Quero essa!" no site ↗</a><input data-k="whatsapp" placeholder="WhatsApp com DDI e DDD, só números (ex: 5579999999999)"><input data-k="instagram" placeholder="Instagram (opcional, ex: @minhaloja)"><input data-k="mensagem_pedido" placeholder="Frase de abertura da mensagem do pedido"><button class="pri">Salvar</button></div>
+<div class="f sec" id="s-rodape"><h2>Rodapé</h2><a href="index.html#" target="_blank" class="ver">Ver esta área no site ↗</a><input data-k="rodape" placeholder="Texto do rodapé"><button class="pri">Salvar</button></div>
+</form><p id="msgc" style="color:var(--r);position:sticky;bottom:8px;background:var(--c);padding:6px"></p>
+<form class="f sec" id="fs2"><h2 id="s-senha">Minha senha</h2><input type="password" id="ns2" minlength="8" placeholder="nova senha (mínimo 8 caracteres)" autocomplete="new-password" required><button class="pri">Trocar minha senha</button></form><p id="msgs2" style="color:var(--r)"></p>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script><script src="admin.js"></script></body></html>

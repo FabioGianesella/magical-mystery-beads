@@ -43,9 +43,9 @@ $('fp').onsubmit=async e=>{e.preventDefault();$('salvar').disabled=true;msg('Sal
 
 async function cfgLoad(){const {data}=await sb.from('config').select('*');(data||[]).forEach(r=>CFG[r.chave]=r.valor);
  document.querySelectorAll('#fc [data-k]').forEach(el=>{const v=CFG[el.dataset.k]??'';if(el.type==='checkbox')el.checked=v!=='0';else el.value=v})}
-$('fc').onsubmit=async e=>{e.preventDefault();$('salvarc').disabled=true;$('msgc').textContent='Salvando…';
+$('fc').onsubmit=async e=>{e.preventDefault();document.querySelectorAll('#fc button').forEach(b=>b.disabled=true);$('msgc').textContent='Salvando…';
  const rows=[...document.querySelectorAll('#fc [data-k]')].map(el=>({chave:el.dataset.k,valor:el.type==='checkbox'?(el.checked?'1':'0'):el.value.trim()}));
- const {error}=await sb.from('config').upsert(rows);$('msgc').textContent=error?'Erro: '+error.message:'Textos salvos! Já aparecem no site.';$('salvarc').disabled=false};
+ const {error}=await sb.from('config').upsert(rows);$('msgc').textContent=error?'Erro: '+error.message:'Textos salvos! Já aparecem no site.';document.querySelectorAll('#fc button').forEach(b=>b.disabled=false)};
 
 // Olhinho para mostrar/ocultar senha
 document.querySelectorAll('input[type=password]').forEach(inp=>{
