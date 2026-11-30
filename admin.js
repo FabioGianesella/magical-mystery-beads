@@ -1,0 +1,35 @@
+const L=window.LOJA,sb=supabase.createClient(L.supabaseUrl,L.supabaseKey);
+const $=i=>document.getElementById(i),msg=t=>$('msg').textContent=t||'';
+let edit=null,fotoAtual=null,pecas=[];
+const esc=s=>String(s||'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+$('fl').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithOtp({email:$('em').value.trim(),options:{emailRedirectTo:location.href.split('#')[0]}});
+ alert(error?'Erro: '+error.message:'Pronto! Abra o seu e-mail e clique no link.')};
+$('sair').onclick=async e=>{e.preventDefault();await sb.auth.signOut();location.reload()};
+$('foto').onchange=()=>{const f=$('foto').files[0];$('prev').style.display=f?'block':'none';if(f)$('prev').src=URL.createObjectURL(f)};
+async function carregar(){const {data}=await sb.from('pecas').select('*').order('criado_em',{ascending:false});pecas=data||[];
+ $('temas').innerHTML=[...new Set(pecas.map(p=>p.tema))].map(t=>`<option value="${esc(t)}">`).join('');
+ $('lista').innerHTML=pecas.map(p=>`<div class="item">${p.foto_url?`<img src="${esc(p.foto_url)}" alt="">`:'<div class="ph2"></div>'}
+ <div class="t"><b>${esc(p.nome)}</b><br>R$ ${p.preco==null?'—':Number(p.preco).toFixed(2).replace('.',',')} · ${esc(p.tema)}${p.disponivel?'':' · esgotada'}${p.destaque?' · ★':''}</div>
+ <button data-e="${p.id}">Editar</button><button data-d="${p.id}">Excluir</button></div>`).join('')||'<p>Nenhuma peça ainda.</p>'}
+function limpar(){edit=null;fotoAtual=null;$('fp').reset();$('prev').style.display='none';$('tit').textContent='Nova peça';$('cancel').hidden=true}
+$('cancel').onclick=limpar;
+$('lista').onclick=async e=>{const id=e.target.dataset.e||e.target.dataset.d;if(!id)return;const p=pecas.find(x=>x.id==id);
+ if(e.target.dataset.d){if(!confirm('Excluir "'+p.nome+'"? Não dá para desfazer.'))return;
+  const {error}=await sb.from('pecas').delete().eq('id',id);msg(error?error.message:'Peça excluída.');return carregar()}
+ edit=id;fotoAtual=p.foto_url;$('nome').value=p.nome;$('desc').value=p.descricao||'';$('preco').value=p.preco??'';$('tema').value=p.tema||'';
+ $('disp').checked=p.disponivel;$('dest').checked=p.destaque;if(p.foto_url){$('prev').src=p.foto_url;$('prev').style.display='block'}
+ $('tit').textContent='Editando: '+p.nome;$('cancel').hidden=false;scrollTo(0,0)};
+$('fp').onsubmit=async e=>{e.preventDefault();$('salvar').disabled=true;msg('Salvando…');
+ try{let url=fotoAtual;const f=$('foto').files[0];
+  if(f){const ext=(f.name.split('.').pop()||'jpg').toLowerCase();const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+   const {error}=await sb.storage.from('fotos').upload(path,f,{contentType:f.type});if(error)throw error;
+   url=sb.storage.from('fotos').getPublicUrl(path).data.publicUrl}
+  const row={nome:$('nome').value.trim(),descricao:$('desc').value.trim(),preco:$('preco').value===''?null:Number($('preco').value),
+   tema:$('tema').value.trim()||'Outros',foto_url:url,disponivel:$('disp').checked,destaque:$('dest').checked};
+  const {error}=edit?await sb.from('pecas').update(row).eq('id',edit):await sb.from('pecas').insert(row);if(error)throw error;
+  msg('Peça salva!');limpar();await carregar()}catch(err){msg('Erro: '+err.message)}$('salvar').disabled=false};
+(async()=>{const {data:{session}}=await sb.auth.getSession();if(!session)return;
+ $('login').hidden=true;$('painel').hidden=false;$('sair').hidden=false;
+ const {data:ok}=await sb.rpc('is_admin');
+ if(!ok){$('painel').innerHTML='<p>Este e-mail não tem permissão para editar a loja.</p>';return}
+ carregar()})();
