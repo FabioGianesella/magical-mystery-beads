@@ -2,15 +2,29 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magical Mystery Beads</title>
 <meta name="description" content="Peças de Hama Beads feitas à mão: chaveiros, ímãs, quadrinhos e mais.">
-<script src="theme.js"></script><link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A1A1D"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Magical Beads"><script src="theme.js"></script><link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Silkscreen&display=swap" rel="stylesheet">
 </head><body>
 <header><img src="logo-claro.png" alt="Magical Mystery Beads" class="logo">
-<nav><a href="#pecas">Peças</a><a href="#sobre">Sobre mim</a><a href="#encomenda">Encomenda</a><a href="admin.html">Área da loja</a></nav></header>
+<nav><a href="#pecas">Peças</a><a href="#sobre">Sobre mim</a><a href="#instalar">Instalar app</a><a href="#encomenda">Encomenda</a><a href="admin.html">Área da loja</a></nav></header>
 <section class="hero"><h1 id="heroT">Peças de Hama Beads feitas à mão</h1><p id="heroP">Pixel art, rock e muito carinho. Escolha a sua e chame no WhatsApp!</p></section>
 <section id="pecas"><h2 id="pecasT"></h2><div id="filtros"></div><div id="grade"><p>Carregando…</p></div></section>
 <section id="sobre"><h2 id="sobreT">Sobre mim</h2><p id="sobreP">Oi, eu sou a Luiza!</p></section>
 <section id="encomenda"><h2 id="encT">Encomenda personalizada</h2><p id="encP"></p><a id="zapEnc" class="btn" target="_blank" rel="noopener">Pedir no WhatsApp</a></section>
+<section id="instalar"><h2>Instale o app da loja</h2>
+<p>Deixe a Magical Mystery Beads na tela inicial, com o ícone e o nome, como um aplicativo. É grátis e não ocupa espaço.</p>
+<button id="btnInstalar" class="btn" hidden type="button">Instalar app</button>
+<div class="how"><details><summary>📱 iPhone e iPad (Chrome)</summary><ol>
+<li>Abra este site no <b>Chrome</b>.</li><li>Toque no botão de <b>compartilhar</b> (quadrado com uma seta para cima), no canto superior direito, ao lado do endereço.</li>
+<li>Role a lista e toque em <b>"Adicionar à Tela de Início"</b>.</li><li>Confira o nome "Magical Beads" e toque em <b>"Adicionar"</b>.</li>
+<li>O ícone aparece na tela inicial. Toque nele para abrir a loja.</li></ol><p class="dica">Se não achar a opção, atualize o Chrome na App Store. No iPhone/iPad, o Safari também permite: Compartilhar > Adicionar à Tela de Início.</p></details>
+<details><summary>🤖 Android (Chrome)</summary><ol>
+<li>Abra este site no <b>Chrome</b>.</li><li>Toque nos <b>três pontinhos</b> (⋮) no canto superior direito.</li>
+<li>Toque em <b>"Instalar app"</b> (ou "Adicionar à tela inicial").</li><li>Confirme em <b>"Instalar"</b>.</li>
+<li>O ícone aparece na tela inicial e na lista de apps.</li></ol></details>
+<details><summary>💻 Computador e tablet (Chrome)</summary><ol>
+<li>Abra este site no <b>Chrome</b>.</li><li>Clique no ícone de <b>instalar</b> (um monitor com uma seta) no fim da barra de endereço, ou nos três pontinhos > <b>"Salvar e compartilhar" > "Instalar Magical Mystery Beads"</b>.</li>
+<li>Confirme em <b>"Instalar"</b>. Ele abre em janela própria e fica no menu Iniciar, na área de trabalho ou no Dock.</li></ol></details></div></section>
 <footer>© Magical Mystery Beads · <span id="rodape">Pagamento por Pix · Entrega na escola ou pelos Correios</span> <span id="insta"></span> · <a href="admin.html" style="color:inherit">Área da loja (entrar)</a> · <a href="privacidade.html" style="color:inherit">Privacidade</a></footer>
-<script src="config.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="pwa.js"></script>
 </body></html>

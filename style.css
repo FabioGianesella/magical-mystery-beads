@@ -29,3 +29,6 @@ a{color:var(--link)}nav a,footer a,.btn{color:inherit}.btn{color:#fff}
 #tema{background:transparent;border:2px solid var(--hdfg);color:var(--hdfg);border-radius:20px;padding:4px 10px;cursor:pointer;font-size:16px;margin-left:16px}
 input,textarea,select{background:var(--card);color:var(--k)}
 header{color:var(--hdfg)}
+.how details{background:var(--card);color:var(--k);border:2px solid var(--k);border-radius:12px;padding:10px 14px;margin:10px 0}
+.how summary{cursor:pointer;font-weight:700}.how ol{margin:8px 0 0;padding-left:22px;line-height:1.6}.dica{font-size:13px}
+#instalar .btn{margin:6px 0}
