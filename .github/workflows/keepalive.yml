@@ -1,0 +1,12 @@
+name: Manter o banco ativo
+on:
+  schedule:
+    - cron: "17 9 * * 1,4"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta publica ao catalogo (evita a pausa do projeto gratuito)
+        run: |
+          curl -fsS "https://mkkgdwyrbdcngzoejrab.supabase.co/rest/v1/pecas?select=id&limit=1" -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1ra2dkd3lyYmRjbmd6b2VqcmFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjEyNTgsImV4cCI6MjExMTYzNzI1OH0.5ARNRv-WfkLB9bNklmlB1JqNKOO7CLS-nQws1bMK11Q"

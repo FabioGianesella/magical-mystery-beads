@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Magical Mystery Beads</title>
-<meta name="description" content="Peças de Hama Beads feitas à mão: chaveiros, ímãs, quadrinhos e mais.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Magical Mystery Beads"><meta property="og:description" content="Peças de Hama Beads feitas à mão: chaveiros, ímãs, quadrinhos e mais. Peça pelo WhatsApp!"><meta property="og:url" content="https://fabiogianesella.github.io/magical-mystery-beads/"><meta property="og:image" content="https://fabiogianesella.github.io/magical-mystery-beads/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Peças de Hama Beads feitas à mão: chaveiros, ímãs, quadrinhos e mais.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1A1A1D"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Magical Beads"><script src="theme.js"></script><link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Silkscreen&display=swap" rel="stylesheet">
 </head><body>
 <header><img src="logo-claro.png" alt="Magical Mystery Beads" class="logo">
-<nav><a href="#pecas">Peças</a><a href="#sobre">Sobre mim</a><a href="#frete">Frete</a><a href="#instalar">Instalar app</a><a href="#encomenda">Encomenda</a><a href="admin.html">Área da loja</a></nav></header>
+<nav><a href="#pecas">Peças</a><a href="#sobre">Sobre mim</a><a href="#frete">Frete</a><a href="#pagamento">Como pagar</a><a href="#instalar">Instalar app</a><a href="#encomenda">Encomenda</a><a href="admin.html">Área da loja</a></nav></header>
 <section class="hero"><h1 id="heroT">Peças de Hama Beads feitas à mão</h1><p id="heroP">Pixel art, rock e muito carinho. Escolha a sua e chame no WhatsApp!</p></section>
 <section id="pecas"><h2 id="pecasT"></h2><div id="filtros"></div><div id="grade"><p>Carregando…</p></div></section>
 <section id="sobre"><h2 id="sobreT">Sobre mim</h2><p id="sobreP">Oi, eu sou a Luiza!</p></section>
 <section id="encomenda"><h2 id="encT">Encomenda personalizada</h2><p id="encP"></p><a id="zapEnc" class="btn" target="_blank" rel="noopener">Pedir no WhatsApp</a></section>
+<section id="pagamento"><h2 id="payT">Como pagar</h2><p id="payP">Pagamento por Pix. Depois que você enviar o pedido pelo WhatsApp, a Lu confirma a disponibilidade da peça e envia os dados do Pix. A peça é enviada ou entregue depois da confirmação do pagamento.</p>
+<div id="pixBox" class="freteRes" hidden>Chave Pix: <b id="pixKey"></b> <button type="button" id="pixCopy" class="btn">Copiar</button><div id="pixFav" class="small"></div></div></section>
 <section id="frete"><h2>Calcule o frete</h2>
 <p>Digite o seu CEP para ver uma estimativa de envio pelos Correios.</p>
 <form id="fFrete" class="frete"><input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" aria-label="CEP"><button class="btn" type="submit">Calcular</button></form>

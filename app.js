@@ -8,10 +8,12 @@ const $=i=>document.getElementById(i);
 function aplicaConfig(){
  const set=(id,k)=>{if(C[k]!=null&&C[k]!==''&&$(id))$(id).textContent=C[k]};
  set('heroT','hero_titulo');set('heroP','hero_texto');set('pecasT','pecas_titulo');set('sobreT','sobre_titulo');set('sobreP','sobre_texto');
- set('encT','enc_titulo');set('encP','enc_texto');set('zapEnc','enc_botao');set('rodape','rodape');
+ set('encT','enc_titulo');set('payT','pay_titulo');set('payP','pay_texto');set('encP','enc_texto');set('zapEnc','enc_botao');set('rodape','rodape');
  if(C.sobre_mostrar==='0')$('sobre').hidden=true;
  if(C.enc_mostrar==='0')$('encomenda').hidden=true;
  if(C.frete_mostrar==='0'){$('frete').hidden=true}
+ if(C.pay_mostrar==='0')$('pagamento').hidden=true;
+ if(C.pix_chave){$('pixKey').textContent=C.pix_chave;$('pixFav').textContent=C.pix_favorecido?('Favorecida: '+C.pix_favorecido):'';$('pixBox').hidden=false;$('pixCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(C.pix_chave).then(()=>{$('pixCopy').textContent='Copiado!'})}}
  if(C.instagram){const u=C.instagram.startsWith('http')?C.instagram:'https://instagram.com/'+C.instagram.replace('@','');$('insta').innerHTML=` · <a href="${esc(u)}" target="_blank" rel="noopener" style="color:inherit">Instagram</a>`}
  $('zapEnc').href=zap('Oi! Quero fazer uma encomenda personalizada na Magical Mystery Beads.');}
 $('zapEnc').href=zap('Oi! Quero fazer uma encomenda personalizada.');

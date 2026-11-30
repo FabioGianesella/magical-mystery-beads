@@ -28,8 +28,8 @@ $('lista').onclick=async e=>{const id=e.target.dataset.e||e.target.dataset.d;if(
  $('tit').textContent='Editando: '+p.nome;$('cancel').hidden=false;scrollTo(0,0)};
 $('fp').onsubmit=async e=>{e.preventDefault();$('salvar').disabled=true;msg('Salvando…');
  try{let url=fotoAtual;const f=$('foto').files[0];
-  if(f){const ext=(f.name.split('.').pop()||'jpg').toLowerCase();const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
-   const {error}=await sb.storage.from('fotos').upload(path,f,{contentType:f.type});if(error)throw error;
+  if(f){msg('Preparando a foto…');const rf=await reduzir(f);const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+   const {error}=await sb.storage.from('fotos').upload(path,rf,{contentType:'image/jpeg'});if(error)throw error;
    url=sb.storage.from('fotos').getPublicUrl(path).data.publicUrl}
   const row={nome:$('nome').value.trim(),descricao:$('desc').value.trim(),preco:$('preco').value===''?null:Number($('preco').value),
    tema:$('tema').value.trim()||'Outros',estoque:parseInt($('estoque').value||'0',10),promocao:$('promo').checked,preco_original:$('orig').value===''?null:Number($('orig').value),foto_url:url,disponivel:$('disp').checked,destaque:$('dest').checked};
@@ -42,7 +42,7 @@ $('fp').onsubmit=async e=>{e.preventDefault();$('salvar').disabled=true;msg('Sal
  carregar();cfgLoad()})();
 
 async function cfgLoad(){const {data}=await sb.from('config').select('*');(data||[]).forEach(r=>CFG[r.chave]=r.valor);
- document.querySelectorAll('#fc [data-k]').forEach(el=>{const DEF={frete_aracaju:'10',frete_mostrar:'1',frete_local:'15',frete_ne:'18',frete_n:'28',frete_co:'26',frete_se:'24',frete_s:'28',frete_aviso:'Valor estimado (PAC). O valor final é confirmado com você no WhatsApp.'};const v=CFG[el.dataset.k]??DEF[el.dataset.k]??'';if(el.type==='checkbox')el.checked=v!=='0';else el.value=v})}
+ document.querySelectorAll('#fc [data-k]').forEach(el=>{const DEF={pay_titulo:'Como pagar',pay_texto:'Pagamento por Pix. Depois que você enviar o pedido pelo WhatsApp, a Lu confirma a disponibilidade da peça e envia os dados do Pix. A peça é enviada ou entregue depois da confirmação do pagamento.',pay_mostrar:'1',frete_aracaju:'10',frete_mostrar:'1',frete_local:'15',frete_ne:'18',frete_n:'28',frete_co:'26',frete_se:'24',frete_s:'28',frete_aviso:'Valor estimado (PAC). O valor final é confirmado com você no WhatsApp.'};const v=CFG[el.dataset.k]??DEF[el.dataset.k]??'';if(el.type==='checkbox')el.checked=v!=='0';else el.value=v})}
 $('fc').onsubmit=async e=>{e.preventDefault();document.querySelectorAll('#fc button').forEach(b=>b.disabled=true);$('msgc').textContent='Salvando…';
  const rows=[...document.querySelectorAll('#fc [data-k]')].map(el=>({chave:el.dataset.k,valor:el.type==='checkbox'?(el.checked?'1':'0'):el.value.trim()}));
  const {error}=await sb.from('config').upsert(rows);$('msgc').textContent=error?'Erro: '+error.message:'Textos salvos! Já aparecem no site.';document.querySelectorAll('#fc button').forEach(b=>b.disabled=false)};
@@ -63,3 +63,15 @@ document.querySelectorAll('input[type=password]').forEach(inp=>{
  b.onclick=()=>{const v=inp.type==='password';inp.type=v?'text':'password';b.textContent=v?'🙈':'👁️';b.title=v?'Ocultar senha':'Mostrar senha'};
  w.appendChild(b)});
 
+
+// Reduz a foto (máx. 1200px, JPEG) antes de enviar: site mais rápido
+function reduzir(file){return new Promise(res=>{const img=new Image();const u=URL.createObjectURL(file);
+ img.onload=()=>{const M=1200,s=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',0.82)};
+ img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u})}
+// Backup: baixar as peças em CSV
+document.getElementById('exportar').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const cab=['Nome','Descrição','Preço','Tema','Estoque','Promoção','Preço antigo','Destaque','Disponível','Foto'];
+ const lin=pecas.map(p=>[p.nome,p.descricao,p.preco,p.tema,p.estoque,p.promocao?'Sim':'Não',p.preco_original,p.destaque?'Sim':'Não',p.disponivel?'Sim':'Não',p.foto_url].map(q).join(','));
+ const blob=new Blob(['\ufeff'+[cab.map(q).join(','),...lin].join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pecas-'+new Date().toISOString().slice(0,10)+'.csv';a.click()};
