@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),msg=t=>$('msg').textContent=t||'';
 let CFG={};let edit=null,fotoAtual=null,pecas=[];
 const esc=s=>String(s||'').replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 $('fl').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
- if(error)alert('Não deu certo: e-mail ou senha incorretos.');else location.reload()};
+ if(error)alert('Não deu certo: '+(/invalid login/i.test(error.message)?'e-mail ou senha incorretos.':error.message));else location.reload()};
 $('esqueci').onclick=async e=>{e.preventDefault();const em=$('em').value.trim();if(!em)return alert('Digite o seu e-mail no campo acima primeiro.');
  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});
  alert(error?'Erro: '+error.message:'Pronto! Se este e-mail tem cadastro, chegará um link para criar a nova senha.')};
