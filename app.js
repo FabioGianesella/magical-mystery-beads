@@ -78,7 +78,7 @@ function pedidoUI(){const ar=num(cfg2('frete_aracaju'))||0;
  $('oSend').href=ok?zap(msgPedido()):'#';
  const p=PD;let fr=ENT==='aracaju'?ar:(ENT==='correios'&&COR?COR.v:0);
  $('oTotal').textContent=p.preco!=null?('Total estimado: '+money(Number(p.preco)+fr)):''}
-function abrirPedido(p){PD=p;ENT='escola';COR=null;$('oNome').textContent=p.nome;$('oCep').value='';$('oCorRes').textContent='';
+function abrirPedido(p){$('optAr').hidden=C.entrega_aracaju_mostrar!=='1';PD=p;ENT='escola';COR=null;$('oNome').textContent=p.nome;$('oCep').value='';$('oCorRes').textContent='';
  document.querySelector('input[name=ent][value=escola]').checked=true;pedidoUI();$('pedido').hidden=false;document.body.style.overflow='hidden';$('oSend').focus()}
 function fechar(){$('pedido').hidden=true;document.body.style.overflow=''}
 $('pedido').onclick=e=>{if(e.target.id==='pedido'||e.target.id==='oFechar')fechar()};
