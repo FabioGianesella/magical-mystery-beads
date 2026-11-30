@@ -14,6 +14,11 @@ function aplicaConfig(){
  if(C.instagram){const u=C.instagram.startsWith('http')?C.instagram:'https://instagram.com/'+C.instagram.replace('@','');$('insta').innerHTML=` · <a href="${esc(u)}" target="_blank" rel="noopener" style="color:inherit">Instagram</a>`}
  $('zapEnc').href=zap('Oi! Quero fazer uma encomenda personalizada na Magical Mystery Beads.');}
 $('zapEnc').href=zap('Oi! Quero fazer uma encomenda personalizada.');
+function msgPeca(p){const l=[(C.mensagem_pedido||'Oi! Quero a peça:').trim(),'','*'+p.nome+'*'];
+ if(p.desc)l.push(p.desc);l.push('Tema: '+p.tema);
+ if(p.preco!=null)l.push('Preço: '+money(p.preco)+(p.promo&&p.orig?' (promoção, de '+money(p.orig)+')':''));
+ if(p.foto)l.push('','Foto: '+p.foto);
+ l.push('','Pode confirmar se está disponível?');return l.join('\n')}
 Promise.all([get('config','select=*').catch(()=>[]),get('pecas','select=*&order=destaque.desc,criado_em.desc')]).then(([cf,js])=>{
  if(Array.isArray(cf))cf.forEach(r=>C[r.chave]=r.valor);aplicaConfig();
  const rows=js.map(p=>({nome:p.nome,desc:p.descricao,preco:p.preco,orig:p.preco_original,promo:p.promocao,tema:p.tema||'Outros',foto:p.foto_url||'',
@@ -27,5 +32,5 @@ Promise.all([get('config','select=*').catch(()=>[]),get('pecas','select=*&order=
    const est=p.disp&&p.est!=null&&p.est<=3?`<small class="est">Restam ${p.est}</small>`:'';
    return `<article class="card ${p.disp?'':'esg'}"><div class="ph">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">`:'📿'}${p.promo&&p.disp?'<span class="flag">PROMOÇÃO</span>':''}</div>
    <div class="b"><span class="tag">${esc(p.tema)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="preco">${pr}</div>${est}
-   ${p.disp?`<a class="btn" target="_blank" rel="noopener" href="${zap((C.mensagem_pedido||'Oi! Quero a peça: ')+p.nome)}">Quero essa!</a>`:'<span class="btn off">Esgotado</span>'}</div></article>`}).join(''):'<p>Nenhuma peça aqui ainda.</p>'}
+   ${p.disp?`<a class="btn" target="_blank" rel="noopener" href="${zap(msgPeca(p))}">Quero essa!</a>`:'<span class="btn off">Esgotado</span>'}</div></article>`}).join(''):'<p>Nenhuma peça aqui ainda.</p>'}
  f.onclick=e=>{if(e.target.dataset.t){at=e.target.dataset.t;draw()}};draw()}).catch(()=>{$('grade').innerHTML='<p>Não consegui carregar as peças agora.</p>'});
