@@ -26,7 +26,7 @@ h1,h2{font-family:'DM Serif Display',serif;font-style:italic}
 .card .btn,.flag,#filtros button.on{color:#fff}
 #filtros button.on{background:#D7263D;border-color:#D7263D}.btn,.flag{background:#D7263D}
 a{color:var(--link)}nav a,footer a,.btn{color:inherit}.btn{color:#fff}
-#tema{background:transparent;border:2px solid var(--hdfg);color:var(--hdfg);border-radius:20px;padding:4px 10px;cursor:pointer;font-size:16px;margin-left:16px}
+#btnTema{background:transparent;border:2px solid var(--hdfg);color:var(--hdfg);border-radius:20px;padding:4px 10px;cursor:pointer;font-size:16px;margin-left:16px}
 input,textarea,select{background:var(--card);color:var(--k)}
 header{color:var(--hdfg)}
 .how details{background:var(--card);color:var(--k);border:2px solid var(--k);border-radius:12px;padding:10px 14px;margin:10px 0}
