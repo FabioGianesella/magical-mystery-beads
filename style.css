@@ -44,3 +44,4 @@ header{color:var(--hdfg)}
 .opt:has(input:checked){border-color:#D7263D;box-shadow:0 0 0 2px #D7263D}
 .corbox{margin:4px 0 8px}.corbox .frete{margin-bottom:6px}.small{font-size:14px;min-height:20px}.total{font-family:Silkscreen,monospace;color:var(--r);margin:10px 0}
 #oSend{display:block;width:100%}#oSend.off{background:#888;pointer-events:none}
+[hidden]{display:none!important}
