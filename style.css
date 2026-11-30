@@ -75,3 +75,4 @@ html[data-deco=namorados][data-theme=dark]{--hero:#3A1F27}
 #decoPts{position:fixed;right:12px;bottom:12px;z-index:41;background:var(--deco-bar,#222);color:#fff;font:700 13px/1 'Press Start 2P',system-ui,sans-serif;padding:10px 12px;border-radius:999px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #decoPts small{font:600 11px system-ui,sans-serif;opacity:.85;margin-left:8px}
 @media (prefers-reduced-motion:reduce){#decoPts{display:none}}
+#decoFx span[data-r]{filter:drop-shadow(0 0 8px gold) drop-shadow(0 0 14px #fff);opacity:1}
