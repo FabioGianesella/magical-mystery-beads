@@ -32,3 +32,7 @@ header{color:var(--hdfg)}
 .how details{background:var(--card);color:var(--k);border:2px solid var(--k);border-radius:12px;padding:10px 14px;margin:10px 0}
 .how summary{cursor:pointer;font-weight:700}.how ol{margin:8px 0 0;padding-left:22px;line-height:1.6}.dica{font-size:13px}
 #instalar .btn{margin:6px 0}
+
+.frete{display:flex;gap:8px;flex-wrap:wrap}.frete input{padding:10px 12px;border:2px solid var(--k);border-radius:8px;font:inherit;max-width:200px}
+.freteRes{margin-top:12px;background:var(--card);color:var(--k);border:2px solid var(--k);border-radius:12px;padding:12px 16px;line-height:1.6}
+.freteRes .btn{margin:6px 8px 0 0}.lnk{font-size:14px}

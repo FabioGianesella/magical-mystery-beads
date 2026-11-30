@@ -42,7 +42,7 @@ $('fp').onsubmit=async e=>{e.preventDefault();$('salvar').disabled=true;msg('Sal
  carregar();cfgLoad()})();
 
 async function cfgLoad(){const {data}=await sb.from('config').select('*');(data||[]).forEach(r=>CFG[r.chave]=r.valor);
- document.querySelectorAll('#fc [data-k]').forEach(el=>{const v=CFG[el.dataset.k]??'';if(el.type==='checkbox')el.checked=v!=='0';else el.value=v})}
+ document.querySelectorAll('#fc [data-k]').forEach(el=>{const DEF={frete_mostrar:'1',frete_local:'15',frete_ne:'18',frete_n:'28',frete_co:'26',frete_se:'24',frete_s:'28',frete_aviso:'Valor estimado (PAC). O valor final é confirmado com você no WhatsApp.'};const v=CFG[el.dataset.k]??DEF[el.dataset.k]??'';if(el.type==='checkbox')el.checked=v!=='0';else el.value=v})}
 $('fc').onsubmit=async e=>{e.preventDefault();document.querySelectorAll('#fc button').forEach(b=>b.disabled=true);$('msgc').textContent='Salvando…';
  const rows=[...document.querySelectorAll('#fc [data-k]')].map(el=>({chave:el.dataset.k,valor:el.type==='checkbox'?(el.checked?'1':'0'):el.value.trim()}));
  const {error}=await sb.from('config').upsert(rows);$('msgc').textContent=error?'Erro: '+error.message:'Textos salvos! Já aparecem no site.';document.querySelectorAll('#fc button').forEach(b=>b.disabled=false)};

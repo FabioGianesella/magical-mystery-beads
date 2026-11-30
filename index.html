@@ -6,11 +6,15 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Silkscreen&display=swap" rel="stylesheet">
 </head><body>
 <header><img src="logo-claro.png" alt="Magical Mystery Beads" class="logo">
-<nav><a href="#pecas">Peças</a><a href="#sobre">Sobre mim</a><a href="#instalar">Instalar app</a><a href="#encomenda">Encomenda</a><a href="admin.html">Área da loja</a></nav></header>
+<nav><a href="#pecas">Peças</a><a href="#sobre">Sobre mim</a><a href="#frete">Frete</a><a href="#instalar">Instalar app</a><a href="#encomenda">Encomenda</a><a href="admin.html">Área da loja</a></nav></header>
 <section class="hero"><h1 id="heroT">Peças de Hama Beads feitas à mão</h1><p id="heroP">Pixel art, rock e muito carinho. Escolha a sua e chame no WhatsApp!</p></section>
 <section id="pecas"><h2 id="pecasT"></h2><div id="filtros"></div><div id="grade"><p>Carregando…</p></div></section>
 <section id="sobre"><h2 id="sobreT">Sobre mim</h2><p id="sobreP">Oi, eu sou a Luiza!</p></section>
 <section id="encomenda"><h2 id="encT">Encomenda personalizada</h2><p id="encP"></p><a id="zapEnc" class="btn" target="_blank" rel="noopener">Pedir no WhatsApp</a></section>
+<section id="frete"><h2>Calcule o frete</h2>
+<p>Digite o seu CEP para ver uma estimativa de envio pelos Correios.</p>
+<form id="fFrete" class="frete"><input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" aria-label="CEP"><button class="btn" type="submit">Calcular</button></form>
+<div id="freteRes" class="freteRes" hidden></div></section>
 <section id="instalar"><h2>Instale o app da loja</h2>
 <p>Deixe a Magical Mystery Beads na tela inicial, com o ícone e o nome, como um aplicativo. É grátis e não ocupa espaço.</p>
 <button id="btnInstalar" class="btn" hidden type="button">Instalar app</button>

@@ -11,6 +11,7 @@ function aplicaConfig(){
  set('encT','enc_titulo');set('encP','enc_texto');set('zapEnc','enc_botao');set('rodape','rodape');
  if(C.sobre_mostrar==='0')$('sobre').hidden=true;
  if(C.enc_mostrar==='0')$('encomenda').hidden=true;
+ if(C.frete_mostrar==='0'){$('frete').hidden=true}
  if(C.instagram){const u=C.instagram.startsWith('http')?C.instagram:'https://instagram.com/'+C.instagram.replace('@','');$('insta').innerHTML=` · <a href="${esc(u)}" target="_blank" rel="noopener" style="color:inherit">Instagram</a>`}
  $('zapEnc').href=zap('Oi! Quero fazer uma encomenda personalizada na Magical Mystery Beads.');}
 $('zapEnc').href=zap('Oi! Quero fazer uma encomenda personalizada.');
@@ -34,3 +35,23 @@ Promise.all([get('config','select=*').catch(()=>[]),get('pecas','select=*&order=
    <div class="b"><span class="tag">${esc(p.tema)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="preco">${pr}</div>${est}
    ${p.disp?`<a class="btn" target="_blank" rel="noopener" href="${zap(msgPeca(p))}">Quero essa!</a>`:'<span class="btn off">Esgotado</span>'}</div></article>`}).join(''):'<p>Nenhuma peça aqui ainda.</p>'}
  f.onclick=e=>{if(e.target.dataset.t){at=e.target.dataset.t;draw()}};draw()}).catch(()=>{$('grade').innerHTML='<p>Não consegui carregar as peças agora.</p>'});
+
+// ---- Frete por CEP (estimativa por região; valores editáveis no painel)
+const FD={frete_mostrar:'1',frete_local:'15',frete_ne:'18',frete_n:'28',frete_co:'26',frete_se:'24',frete_s:'28',frete_aviso:'Valor estimado (PAC). O valor final é confirmado com você no WhatsApp.'};
+const REG={N:['AC','AP','AM','PA','RO','RR','TO'],NE:['AL','BA','CE','MA','PB','PE','PI','RN','SE'],CO:['DF','GO','MT','MS'],SE:['ES','MG','RJ','SP'],S:['PR','RS','SC']};
+const REGN={N:'Norte',NE:'Nordeste',CO:'Centro-Oeste',SE:'Sudeste',S:'Sul'};
+const ORIGEM='SE';
+const cfg=k=>(C[k]!=null&&C[k]!==''?C[k]:FD[k]);
+$('cep').oninput=e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v};
+$('fFrete').onsubmit=async e=>{e.preventDefault();const r=$('freteRes');const cep=$('cep').value.replace(/\D/g,'');r.hidden=false;
+ if(cep.length!==8){r.innerHTML='Digite um CEP com 8 números.';return}
+ r.textContent='Consultando…';
+ try{const d=await fetch('https://viacep.com.br/ws/'+cep+'/json/').then(x=>x.json());if(d.erro)throw 0;
+  const reg=Object.keys(REG).find(k=>REG[k].includes(d.uf));
+  const val=d.uf===ORIGEM?cfg('frete_local'):cfg('frete_'+reg.toLowerCase());
+  const v=Number(String(val).replace(',','.'));const local=[d.localidade,d.uf].filter(Boolean).join(' / ');
+  const msg=`Oi! Quero calcular o frete para o CEP ${$('cep').value} (${local}).`;
+  r.innerHTML=`<b>${esc(local)}</b><br>Frete estimado: <span class="preco">${isNaN(v)?'consulte':money(v)}</span><br><small>${esc(cfg('frete_aviso'))}</small><br>
+  <a class="btn" target="_blank" rel="noopener" href="${zap(msg)}">Confirmar no WhatsApp</a>
+  <a class="lnk" target="_blank" rel="noopener" href="https://www2.correios.com.br/sistemas/precosprazos/">Ver no site dos Correios ↗</a>`
+ }catch(_){r.innerHTML='Não encontrei esse CEP. Confira os números e tente de novo.'}};
