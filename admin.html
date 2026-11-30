@@ -15,10 +15,21 @@ button.pri{background:var(--r);color:#fff;border-color:var(--r)}#msg{color:var(-
 <form class="f" id="fl"><input type="email" id="em" placeholder="seu e-mail" required><button class="pri">Enviar link</button></form></section>
 <section id="painel" hidden><h2 id="tit">Nova peça</h2>
 <form class="f" id="fp"><input id="nome" placeholder="Nome da peça" required><textarea id="desc" rows="2" placeholder="Descrição"></textarea>
-<input id="preco" type="number" step="0.01" min="0" placeholder="Preço (ex: 8,00)"><input id="tema" list="temas" placeholder="Tema (ex: Bichinhos)"><datalist id="temas"></datalist>
+<input id="preco" type="number" step="0.01" min="0" placeholder="Preço (ex: 8,00)"><input id="estoque" type="number" min="0" step="1" placeholder="Quantidade em estoque" required><input id="tema" list="temas" placeholder="Tema (ex: Bichinhos)"><datalist id="temas"></datalist>
 <label>Foto: <input id="foto" type="file" accept="image/*"></label><img id="prev" alt="" style="max-width:140px;display:none;border-radius:8px">
-<div class="row"><label><input type="checkbox" id="disp" checked> Disponível</label><label><input type="checkbox" id="dest"> Destaque</label></div>
+<div class="row"><label><input type="checkbox" id="disp" checked> Disponível</label><label><input type="checkbox" id="promo"> 🏷️ Promoção (mostra a faixa PROMOÇÃO na foto)</label><label><input type="checkbox" id="dest"> Destaque</label></div>
+<input id="orig" type="number" step="0.01" min="0" placeholder="Preço antigo (opcional, aparece riscado na promoção)">
 <div class="row"><button class="pri" id="salvar">Salvar peça</button><button type="button" id="cancel" hidden>Cancelar edição</button></div></form>
-<p id="msg"></p><h2>Minhas peças</h2><div id="lista"></div></section>
+<p id="msg"></p><h2>Minhas peças</h2><div id="lista"></div><h2>Textos e configurações do site</h2>
+<form class="f" id="fc">
+<b>Início</b><input data-k="hero_titulo" placeholder="Título do início"><textarea data-k="hero_texto" rows="2" placeholder="Texto do início"></textarea>
+<b>Vitrine</b><input data-k="pecas_titulo" placeholder="Título da vitrine (opcional)">
+<b>Sobre mim</b><label><input type="checkbox" data-k="sobre_mostrar"> Mostrar esta seção</label><input data-k="sobre_titulo" placeholder="Título"><textarea data-k="sobre_texto" rows="3" placeholder="Texto"></textarea>
+<b>Encomenda personalizada</b><label><input type="checkbox" data-k="enc_mostrar"> Mostrar esta seção</label><input data-k="enc_titulo" placeholder="Título"><textarea data-k="enc_texto" rows="2" placeholder="Texto"></textarea><input data-k="enc_botao" placeholder="Texto do botão">
+<b>Contato</b><input data-k="whatsapp" placeholder="WhatsApp com DDI e DDD, só números (ex: 5579999999999)"><input data-k="instagram" placeholder="Instagram (opcional, ex: @minhaloja)"><input data-k="mensagem_pedido" placeholder="Mensagem do pedido no WhatsApp">
+<b>Rodapé</b><input data-k="rodape" placeholder="Texto do rodapé">
+<p style="margin:0;font-size:13px">Os temas/categorias são criados ao preencher o campo "Tema" de cada peça.</p>
+<button class="pri" id="salvarc">Salvar textos do site</button></form><p id="msgc" style="color:var(--r)"></p>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script><script src="admin.js"></script></body></html>
