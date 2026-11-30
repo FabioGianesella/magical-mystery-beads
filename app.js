@@ -3,7 +3,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;',
 const get=(t,q)=>fetch(`${L.supabaseUrl}/rest/v1/${t}?${q}`,{headers:H}).then(r=>r.json());
 const money=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
 let C={};
-const zap=t=>`https://wa.me/${C.whatsapp||L.whatsapp}?text=${encodeURIComponent(t)}`;
+const zap=t=>`https://wa.me/${L.whatsapp}?text=${encodeURIComponent(t)}`;
 const $=i=>document.getElementById(i);
 function aplicaConfig(){
  const set=(id,k)=>{if(C[k]!=null&&C[k]!==''&&$(id))$(id).textContent=C[k]};
