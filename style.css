@@ -81,3 +81,45 @@ html[data-deco=namorados][data-theme=dark]{--hero:#3A1F27}
 @media (prefers-reduced-motion:reduce){#decoPts{display:none}}
 #decoFx span[data-r]{filter:drop-shadow(0 0 8px gold) drop-shadow(0 0 14px #fff);opacity:1}
 .emopal{display:flex;flex-wrap:wrap;gap:6px}.emo{font-size:24px;padding:4px 8px;border:2px solid var(--k);border-radius:10px;background:var(--card);cursor:pointer}
+
+/* ===== Vitrine simplificada (base Suave, 2026-12) ===== */
+/* Fonte limpa em tudo; pixel (Silkscreen) só no título principal e no logo */
+.vitrine{--fs:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--line:color-mix(in srgb,var(--k) 14%,transparent);--soft:color-mix(in srgb,var(--k) 6%,var(--card))}
+.vitrine,.vitrine nav a,.vitrine #filtros button,.vitrine .btn,.vitrine .preco,.vitrine .total,.vitrine .flag{font-family:var(--fs)}
+html:not([data-skin]) .vitrine{background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--l) 25%,var(--c)) 70%);background-attachment:fixed}
+html:not([data-skin]) .vitrine header{background:var(--card);box-shadow:0 4px 20px #3b2f4a14;border-radius:0 0 24px 24px}
+html:not([data-skin]) .vitrine .logo{background:transparent;padding:0}
+html:not([data-skin])[data-theme=dark] .vitrine .logo{background:#FFF8F0;padding:4px}
+html:not([data-skin]) .vitrine nav a{color:var(--k);font-weight:600;font-size:14px;padding:6px 10px;border-radius:999px;margin-left:4px}
+html:not([data-skin]) .vitrine nav a:hover{background:var(--soft)}
+html:not([data-skin]) .vitrine #btnTema{border:1px solid var(--line);color:var(--k)}
+html:not([data-skin]) .vitrine .hero{background:linear-gradient(135deg,#F8C8D4,#E6D8F5 55%,#D6E6F3);border-radius:28px;margin:16px;padding:40px 16px}
+html:not([data-skin])[data-theme=dark] .vitrine .hero{background:linear-gradient(135deg,#3A1F27,#2C2640 55%,#22313F)}
+html:not([data-skin]) .vitrine .hero h1{font-family:Silkscreen,monospace;font-style:normal;font-weight:400;font-size:clamp(24px,4.4vw,40px);line-height:1.2;margin:0 0 10px}
+html:not([data-skin]) .vitrine .hero p{margin:0;font-size:17px}
+/* Filtros */
+.vitrine #filtros button{font-size:14px;font-weight:600;padding:7px 14px;letter-spacing:0}
+html:not([data-skin]) .vitrine #filtros button{border:1px solid var(--line);background:var(--card)}
+html:not([data-skin]) .vitrine #filtros button.on{background:var(--r);border-color:var(--r);color:#fff}
+/* Cartão: foto, nome, preço e botão */
+.vitrine #grade{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+html:not([data-skin]) .vitrine .card{border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px #3b2f4a12;transition:transform .2s,box-shadow .2s}
+html:not([data-skin]) .vitrine .card:not(.esg):hover{transform:translateY(-3px);box-shadow:0 10px 26px #3b2f4a1f}
+.vitrine .card .ph{background:var(--soft);font-size:56px}
+.vitrine .card .b{padding:12px 14px 14px;gap:4px}
+.vitrine .card h3{font-size:16px;font-weight:600;line-height:1.3}
+.vitrine .card .preco{font-size:18px;font-weight:700;letter-spacing:0;margin-top:2px}
+.vitrine .card .de{font-weight:400;font-size:14px;color:#8a8a8a}
+.vitrine .card .est{font-size:13px;color:color-mix(in srgb,var(--k) 60%,transparent)}
+.vitrine .btn{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;padding:10px 16px;border-radius:999px}
+.vitrine .card .btn{margin-top:10px;border:0;cursor:pointer;width:100%}
+/* Promoção: etiqueta pequena no canto */
+.vitrine .flag{top:10px;left:10px;transform:none;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:0;box-shadow:0 2px 6px #0002}
+/* Esgotado: cartão apagado, botão cinza discreto */
+.vitrine .card.esg{opacity:.6}
+.vitrine .card.esg .ph img,.vitrine .card.esg .ph .emo-ph{filter:grayscale(1)}
+.vitrine .card.esg .preco{color:color-mix(in srgb,var(--k) 55%,transparent)}
+.vitrine .card .btn.off,html[data-skin] .vitrine .card .btn.off{background:var(--soft)!important;color:color-mix(in srgb,var(--k) 55%,transparent)!important;font-weight:500;cursor:default;box-shadow:none}
+/* Janela de pedido */
+.vitrine .mdesc{margin:0 0 6px;font-size:14px;color:color-mix(in srgb,var(--k) 70%,transparent)}.vitrine .mdesc:empty{display:none}
+.vitrine .total{font-weight:700;font-size:17px}

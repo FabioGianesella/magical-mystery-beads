@@ -33,9 +33,9 @@ Promise.all([get('config','select=*').catch(()=>[]),get('pecas','select=*&order=
   window.__l=l;g.innerHTML=l.length?l.map((p,i)=>{
    const pr=p.preco==null?'':(p.promo&&p.orig?`<s class="de">${money(p.orig)}</s> `:'')+money(p.preco);
    const est=p.disp&&p.est!=null&&p.est<=3?`<small class="est">Restam ${p.est}</small>`:'';
-   return `<article class="card ${p.disp?'':'esg'}"><div class="ph">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">`:'📿'}${p.promo&&p.disp?'<span class="flag">PROMOÇÃO</span>':''}</div>
-   <div class="b"><span class="tag">${esc(p.tema)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p><div class="preco">${pr}</div>${est}
-   ${p.disp?`<button type="button" class="btn" data-q="${i}">Quero essa!</button>`:'<span class="btn off">Esgotado</span>'}</div></article>`}).join(''):'<p>Nenhuma peça aqui ainda.</p>'}
+   return `<article class="card ${p.disp?'':'esg'}"><div class="ph">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy" onerror="this.replaceWith('📿')">`:'<span class="emo-ph" aria-hidden="true">📿</span>'}${p.promo&&p.disp?'<span class="flag">Promoção</span>':''}</div>
+   <div class="b"><h3 title="${esc(p.desc)}">${esc(p.nome)}</h3><div class="preco">${pr}</div>${est}
+   ${p.disp?`<button type="button" class="btn" data-q="${i}">Quero essa</button>`:'<span class="btn off">Esgotado</span>'}</div></article>`}).join(''):'<p>Nenhuma peça aqui ainda.</p>'}
  f.onclick=e=>{if(e.target.dataset.t){at=e.target.dataset.t;draw()}};g.onclick=e=>{const q=e.target.closest('[data-q]');if(q)abrirPedido(window.__l[+q.dataset.q])};draw()}).catch(()=>{$('grade').innerHTML='<p>Não consegui carregar as peças agora.</p>'});
 
 // ---- Frete por CEP (estimativa por região; valores editáveis no painel)
@@ -78,7 +78,7 @@ function pedidoUI(){const ar=num(cfg2('frete_aracaju'))||0;
  $('oSend').href=ok?zap(msgPedido()):'#';
  const p=PD;let fr=ENT==='aracaju'?ar:(ENT==='correios'&&COR?COR.v:0);
  $('oTotal').textContent=p.preco!=null?('Total estimado: '+money(Number(p.preco)+fr)):''}
-function abrirPedido(p){$('optAr').hidden=C.entrega_aracaju_mostrar!=='1';PD=p;ENT='escola';COR=null;$('oNome').textContent=p.nome;$('oCep').value='';$('oCorRes').textContent='';
+function abrirPedido(p){$('optAr').hidden=C.entrega_aracaju_mostrar!=='1';PD=p;ENT='escola';COR=null;$('oNome').textContent=p.nome;if($('oDesc'))$('oDesc').textContent=p.desc||'';$('oCep').value='';$('oCorRes').textContent='';
  document.querySelector('input[name=ent][value=escola]').checked=true;pedidoUI();$('pedido').hidden=false;document.body.style.overflow='hidden';$('oSend').focus()}
 function fechar(){$('pedido').hidden=true;document.body.style.overflow=''}
 $('pedido').onclick=e=>{if(e.target.id==='pedido'||e.target.id==='oFechar')fechar()};
