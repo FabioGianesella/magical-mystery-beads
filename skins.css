@@ -1,0 +1,62 @@
+/* Visuais do site: ativados por <html data-skin="nome"> (?skin=nome na URL ou config 'skin') */
+html[data-skin=arcade]{--rad:0;--bw:3px;--sh:6px 6px 0 var(--ac2);--btnr:0;--hf:Silkscreen,monospace;--hs:normal;--htt:none;--bc:var(--ac1);--r:#E0245E;--k:#1B1340;--c:#F1ECFF;--card:#fff;--hd:#1B1340;--hdfg:#F1ECFF;--hero:linear-gradient(180deg,#DCD0FF,#F1ECFF);--herofg:#1B1340;--l:#E4DBFF;--a:#00B8D4;--tagfg:#fff;--link:#E0245E;--y:#fff;--yfg:#1B1340;--ac1:#00B8D4;--ac2:#E0245E;--pr:#B0007A}
+html[data-skin=arcade][data-theme=dark]{--r:#FF2E63;--k:#EDEDFF;--c:#0B0B1A;--card:#14142B;--hd:#07070F;--hdfg:#EDEDFF;--hero:linear-gradient(180deg,#1B1040,#0B0B1A);--herofg:#fff;--l:#241A52;--a:#00E5FF;--tagfg:#07070F;--link:#FF2E63;--y:#fff;--yfg:#EDEDFF;--ac1:#00E5FF;--ac2:#FF2E63;--pr:#FFE600}
+html[data-skin=suave]{--rad:24px;--bw:0px;--sh:0 10px 28px #b79ad44d;--btnr:999px;--hf:'DM Serif Display',serif;--hs:italic;--htt:none;--bc:transparent;--r:#E8557A;--k:#3B2F4A;--c:#FFF6FA;--card:#fff;--hd:#fff;--hdfg:#3B2F4A;--hero:linear-gradient(135deg,#F8C8D4,#D9C8F0 55%,#BFD7EA);--herofg:#3B2F4A;--l:#E7DBF7;--a:#CFE6F5;--tagfg:#3B2F4A;--link:#E8557A;--y:#fff;--yfg:#3B2F4A;--ac1:#C26BD6;--ac2:#E8557A;--pr:#E8557A}
+html[data-skin=suave][data-theme=dark]{--r:#F0709A;--k:#F1E9FA;--c:#1A1426;--card:#261D36;--hd:#120D1C;--hdfg:#F1E9FA;--hero:linear-gradient(135deg,#4A2A45,#33284F 55%,#223A52);--herofg:#F1E9FA;--l:#3A2D55;--a:#2A4560;--tagfg:#F1E9FA;--link:#F0709A;--y:#fff;--yfg:#F1E9FA;--ac1:#B07CF0;--ac2:#F0709A;--pr:#F0709A}
+html[data-skin=poster]{--rad:6px;--bw:4px;--sh:8px 8px 0 var(--bd);--btnr:4px;--hf:'DM Serif Display',serif;--hs:normal;--htt:uppercase;--bc:var(--r);--r:#D7263D;--k:#111;--c:#F4EBD9;--card:#FFFDF6;--hd:#111;--hdfg:#F4EBD9;--hero:#D7263D;--herofg:#fff;--l:#F6D55C;--a:#9ED8DB;--tagfg:#111;--link:#D7263D;--y:#fff;--yfg:#111;--bd:#111;--pr:#111}
+html[data-skin=poster][data-theme=dark]{--r:#FF4D5E;--k:#F4EBD9;--c:#151412;--card:#211F1C;--hd:#000;--hdfg:#F4EBD9;--hero:#8E1626;--herofg:#fff;--l:#6B5A1A;--a:#2B5A5C;--tagfg:#F4EBD9;--link:#FF4D5E;--y:#fff;--yfg:#F4EBD9;--bd:#F4EBD9;--pr:#F6D55C}
+html[data-skin=oceano]{--rad:16px;--bw:0px;--sh:0 6px 20px #0a4a6a22;--btnr:12px;--hf:Inter,system-ui,sans-serif;--hs:normal;--htt:none;--bc:transparent;--r:#0A84C6;--k:#0B2A3C;--c:#EEF8FC;--card:#fff;--hd:#0A3C5A;--hdfg:#E8F7FF;--hero:linear-gradient(135deg,#BFE9F7,#8ED1EA);--herofg:#0B2A3C;--l:#D4EEF7;--a:#B8E3F2;--tagfg:#0B2A3C;--link:#0A84C6;--y:#fff;--yfg:#0B2A3C;--ac1:#0A84C6;--ac2:#14B8A6;--pr:#0A84C6}
+html[data-skin=oceano][data-theme=dark]{--r:#3BB4F0;--k:#E4F3FA;--c:#08141C;--card:#102430;--hd:#050C12;--hdfg:#E4F3FA;--hero:linear-gradient(135deg,#0E3A52,#0B2A3C);--herofg:#E4F3FA;--l:#153446;--a:#1A4A60;--tagfg:#E4F3FA;--link:#3BB4F0;--y:#fff;--yfg:#E4F3FA;--ac1:#3BB4F0;--ac2:#2DD4BF;--pr:#3BB4F0}
+html[data-skin=floresta]{--rad:20px;--bw:2px;--sh:0 4px 0 var(--bd);--btnr:14px;--hf:'DM Serif Display',serif;--hs:normal;--htt:none;--bc:var(--bd);--r:#3F7D4E;--k:#2A3B2C;--c:#F5F1E6;--card:#FFFDF7;--hd:#2F5D3A;--hdfg:#F5F1E6;--hero:linear-gradient(135deg,#DCE8CB,#C5DDB5);--herofg:#2A3B2C;--l:#E3EAD2;--a:#CFE3C9;--tagfg:#2A3B2C;--link:#3F7D4E;--y:#fff;--yfg:#2A3B2C;--bd:#A9BD94;--ac1:#3F7D4E;--ac2:#C9A24B;--pr:#7A5A1F}
+html[data-skin=floresta][data-theme=dark]{--r:#7CC68A;--k:#E6EEDC;--c:#121A14;--card:#1B271E;--hd:#0B120D;--hdfg:#E6EEDC;--hero:linear-gradient(135deg,#1F3A26,#17291C);--herofg:#E6EEDC;--l:#233828;--a:#2A4A33;--tagfg:#E6EEDC;--link:#7CC68A;--y:#fff;--yfg:#E6EEDC;--bd:#35553D;--ac1:#7CC68A;--ac2:#E0B95A;--pr:#E0B95A}
+html[data-skin=mono]{--rad:0;--bw:1px;--sh:none;--btnr:0;--hf:'DM Serif Display',serif;--hs:normal;--htt:none;--bc:var(--k);--r:#111;--k:#111;--c:#FFFFFF;--card:#fff;--hd:#fff;--hdfg:#111;--hero:#F2F2F2;--herofg:#111;--l:#EDEDED;--a:#E5E5E5;--tagfg:#111;--link:#111;--y:#fff;--yfg:#111;--pr:#111;--bd:#111}
+html[data-skin=mono][data-theme=dark]{--r:#fff;--k:#F2F2F2;--c:#0C0C0C;--card:#141414;--hd:#0C0C0C;--hdfg:#F2F2F2;--hero:#181818;--herofg:#F2F2F2;--l:#222;--a:#2A2A2A;--tagfg:#F2F2F2;--link:#fff;--y:#fff;--yfg:#F2F2F2;--pr:#fff;--bd:#F2F2F2}
+html[data-skin=sunset]{--rad:22px;--bw:0px;--sh:0 12px 28px #ff6a3d33;--btnr:999px;--hf:'DM Serif Display',serif;--hs:italic;--htt:none;--bc:transparent;--r:#F0562D;--k:#3A1F1A;--c:#FFF4EA;--card:#fff;--hd:#3A1F1A;--hdfg:#FFF4EA;--hero:linear-gradient(135deg,#FFC38A,#FF8FA3 60%,#C77DFF);--herofg:#3A1F1A;--l:#FFE2CC;--a:#FFD3DE;--tagfg:#3A1F1A;--link:#F0562D;--y:#fff;--yfg:#3A1F1A;--ac1:#FF8A3D;--ac2:#E0457B;--pr:#E0457B}
+html[data-skin=sunset][data-theme=dark]{--r:#FF7A4D;--k:#FFEDE3;--c:#1C100F;--card:#2A1916;--hd:#120A09;--hdfg:#FFEDE3;--hero:linear-gradient(135deg,#6A2E1E,#6B2A47 60%,#40285E);--herofg:#FFEDE3;--l:#3A2220;--a:#4A2438;--tagfg:#FFEDE3;--link:#FF7A4D;--y:#fff;--yfg:#FFEDE3;--ac1:#FF9A55;--ac2:#FF5C93;--pr:#FFB36B}
+html[data-skin=pop]{--rad:14px;--bw:3px;--sh:5px 5px 0 var(--bd);--btnr:12px;--hf:Silkscreen,monospace;--hs:normal;--htt:none;--bc:var(--bd);--r:#E63946;--k:#111;--c:#FFE45E;--card:#fff;--hd:#2B5CFF;--hdfg:#fff;--hero:#7DD3FC;--herofg:#111;--l:#FFB4C8;--a:#B7F0AD;--tagfg:#111;--link:#E63946;--y:#fff;--yfg:#111;--bd:#111;--pr:#2B5CFF}
+html[data-skin=pop][data-theme=dark]{--r:#FF5C6C;--k:#fff;--c:#14123A;--card:#1F1C5A;--hd:#0B0A26;--hdfg:#fff;--hero:#2B2A8C;--herofg:#fff;--l:#3A2E7A;--a:#1E5C4A;--tagfg:#fff;--link:#FF5C6C;--y:#fff;--yfg:#fff;--bd:#FFE45E;--pr:#FFE45E}
+html[data-skin=glass]{--rad:22px;--bw:1px;--sh:0 8px 32px #3b1f8c33;--btnr:14px;--hf:Inter,system-ui,sans-serif;--hs:normal;--htt:none;--bc:#ffffff88;--r:#7C3AED;--k:#241A4A;--c:#E9E4FF;--card:#ffffffb0;--hd:#ffffffa0;--hdfg:#241A4A;--hero:linear-gradient(135deg,#C4B5FD,#F9A8D4);--herofg:#241A4A;--l:#DDD6FE;--a:#BAE6FD;--tagfg:#241A4A;--link:#7C3AED;--y:#fff;--yfg:#241A4A;--ac1:#7C3AED;--ac2:#EC4899;--pr:#7C3AED}
+html[data-skin=glass][data-theme=dark]{--r:#A78BFA;--k:#EDE9FE;--c:#0E0A24;--card:#ffffff14;--hd:#ffffff10;--hdfg:#EDE9FE;--hero:linear-gradient(135deg,#3B1F7A,#7A1F5C);--herofg:#EDE9FE;--l:#2A2060;--a:#1E3A5A;--tagfg:#EDE9FE;--link:#A78BFA;--y:#fff;--yfg:#EDE9FE;--ac1:#A78BFA;--ac2:#F472B6;--pr:#C4B5FD}
+html[data-skin=vinil]{--rad:10px;--bw:3px;--sh:0 0 0 3px var(--ac2);--btnr:999px;--hf:'DM Serif Display',serif;--hs:italic;--htt:none;--bc:var(--ac1);--r:#B3261E;--k:#2A1E12;--c:#FBF1DA;--card:#FFF9EA;--hd:#2A1E12;--hdfg:#F6D98B;--hero:linear-gradient(135deg,#F6D98B,#F0A15A);--herofg:#2A1E12;--l:#F3DFAE;--a:#F2C9A0;--tagfg:#2A1E12;--link:#B3261E;--y:#fff;--yfg:#2A1E12;--ac1:#D9A21B;--ac2:#B3261E;--pr:#B3261E}
+html[data-skin=vinil][data-theme=dark]{--r:#F0B429;--k:#F7E6BC;--c:#14100B;--card:#201A12;--hd:#0C0905;--hdfg:#F6D98B;--hero:linear-gradient(135deg,#5A3A12,#3A1D12);--herofg:#F7E6BC;--l:#3A2C14;--a:#3A2A1A;--tagfg:#F7E6BC;--link:#F0B429;--y:#fff;--yfg:#F7E6BC;--ac1:#F0B429;--ac2:#E0533D;--pr:#F0B429}
+html[data-skin]{--bd:var(--k)}
+html[data-skin] body{font-family:Inter,system-ui,sans-serif}
+html[data-skin] h1,html[data-skin] h2{font-family:var(--hf);font-style:var(--hs);text-transform:var(--htt)}
+html[data-skin] header{background:var(--hd);border-bottom:var(--bw) solid var(--bc)}
+html[data-skin] nav a{color:var(--hdfg)}
+html[data-skin] .hero{background:var(--hero)!important;color:var(--herofg)}
+html[data-skin] .card{border:var(--bw) solid var(--bd);border-color:var(--bc,var(--bd));border-radius:var(--rad);box-shadow:var(--sh)}
+html[data-skin] .btn,html[data-skin] #filtros button{border-radius:var(--btnr)}
+html[data-skin] .btn{background:var(--r)!important;color:#fff}
+html[data-skin] #filtros button{border:var(--bw) solid var(--bd)}
+html[data-skin] #filtros button.on{background:var(--r)!important;border-color:var(--r)!important;color:#fff}
+html[data-skin] .preco{color:var(--pr,var(--r))}
+html[data-skin] .tag{background:var(--a)}
+html[data-skin] footer{background:var(--hd);color:var(--hdfg)}
+html[data-skin] .flag{background:var(--r)!important}
+html[data-skin=arcade] h1,html[data-skin=arcade] h2{text-shadow:3px 3px 0 var(--ac2)}
+html[data-skin=suave] header{border-radius:0 0 28px 28px}
+html[data-skin=suave] .hero{border-radius:32px;margin:16px}
+html[data-skin=suave] nav a{background:color-mix(in srgb,var(--l) 70%,transparent);padding:6px 12px;border-radius:999px;margin-left:8px;font-family:Inter,system-ui,sans-serif!important;font-weight:600}
+html[data-skin=suave] .btn,html[data-skin=suave] #filtros button.on{background:linear-gradient(90deg,var(--ac2),var(--ac1))!important}
+html[data-skin=poster] .hero{transform:rotate(-1deg);margin:20px -8px;border-top:5px solid var(--bd);border-bottom:5px solid var(--bd)}
+html[data-skin=poster] .card:nth-child(odd){transform:rotate(-.8deg)}
+html[data-skin=poster] .card:nth-child(even){transform:rotate(.8deg)}
+html[data-skin=poster] h2{border-bottom:6px solid var(--r);display:inline-block}
+html[data-skin=oceano] h1,html[data-skin=oceano] h2{font-weight:800;letter-spacing:-.5px}
+html[data-skin=oceano] .hero{clip-path:ellipse(120% 100% at 50% 0)}
+html[data-skin=oceano] .btn{background:linear-gradient(90deg,var(--ac1),var(--ac2))!important}
+html[data-skin=mono] header{border-bottom:1px solid var(--k)}
+html[data-skin=mono] .btn,html[data-skin=mono] #filtros button.on{background:var(--k)!important;color:var(--c)!important;border-color:var(--k)!important}
+html[data-skin=mono] .flag{background:var(--k)!important;color:var(--c)!important}
+html[data-skin=mono] h1{font-weight:400;font-size:clamp(34px,6vw,60px)}
+html[data-skin=mono] .card .ph{filter:grayscale(.2)}
+html[data-skin=sunset] .btn,html[data-skin=sunset] #filtros button.on{background:linear-gradient(90deg,var(--ac1),var(--ac2))!important}
+html[data-skin=sunset] .hero{border-radius:0 0 40px 40px}
+html[data-skin=pop] h1,html[data-skin=pop] h2{letter-spacing:1px}
+html[data-skin=glass] body{background:radial-gradient(circle at 15% 10%,var(--l),transparent 45%),radial-gradient(circle at 85% 80%,var(--a),transparent 45%),var(--c)!important;background-attachment:fixed}
+html[data-skin=glass] .card,html[data-skin=glass] header{backdrop-filter:blur(14px)}
+html[data-skin=glass] h1,html[data-skin=glass] h2{font-weight:800}
+html[data-skin=glass] .btn,html[data-skin=glass] #filtros button.on{background:linear-gradient(90deg,var(--ac1),var(--ac2))!important}
+html[data-skin=vinil] .btn,html[data-skin=vinil] #filtros button.on{color:#14100B!important}
+html[data-skin=vinil] .hero{background-image:repeating-radial-gradient(circle at 50% 120%,#0000 0 14px,#0000001a 15px 16px)}

@@ -23,7 +23,7 @@ function msgPeca(p){const l=[(C.mensagem_pedido||'Oi! Quero a peça:').trim(),''
  if(p.foto)l.push('','Foto: '+p.foto);
  l.push('','Pode confirmar se está disponível?');return l.join('\n')}
 Promise.all([get('config','select=*').catch(()=>[]),get('pecas','select=*&order=destaque.desc,criado_em.desc')]).then(([cf,js])=>{
- if(Array.isArray(cf))cf.forEach(r=>C[r.chave]=r.valor);aplicaConfig();aplicaDeco();
+ if(Array.isArray(cf))cf.forEach(r=>C[r.chave]=r.valor);aplicaConfig();aplicaDeco();if(C.skin&&!new URLSearchParams(location.search).get('skin'))document.documentElement.setAttribute('data-skin',C.skin);
  const rows=js.map(p=>({nome:p.nome,desc:p.descricao,preco:p.preco,orig:p.preco_original,promo:p.promocao,tema:p.tema||'Outros',foto:p.foto_url||'',
   est:p.estoque,disp:p.disponivel&&(p.estoque==null||p.estoque>0),dest:p.destaque}));
  const temas=['Todos',...new Set(rows.map(p=>p.tema))];let at='Todos';
@@ -142,3 +142,10 @@ function aplicaDeco(){const k=C.deco;if(!k||!DECO[k])return;const d=DECO[k];docu
  fx.addEventListener('pointerdown',e=>{const s=e.target.closest('span');if(!s||s.classList.contains('pop'))return;
   pts+=s.dataset.r?5:1;if(pts>rec){rec=pts;try{localStorage.setItem('decoRec',rec)}catch(x){}}show();
   s.classList.add('pop');setTimeout(()=>{s.classList.remove('pop');s.style.left=(Math.random()*94)+'%'},1200)})}
+
+// Visual do site (skin): config 'skin' ou ?skin= na URL (modo teste com seletor)
+(function(){const N={arcade:'Pixel Arcade',suave:'Pastel Suave',poster:'Pôster Rock',oceano:'Oceano',floresta:'Floresta',mono:'Mono',sunset:'Pôr do Sol',pop:'Pop Colorido',glass:'Vidro',vinil:'Vinil'};
+ const q=new URLSearchParams(location.search).get('skin');
+ if(q&&N[q]){const b=document.createElement('div');b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:60;background:#fff;color:#111;border:2px solid #111;border-radius:12px;padding:6px 8px;font:600 13px system-ui;box-shadow:0 2px 8px #0005';
+  b.innerHTML='🎨 Visual: <select style="font:inherit">'+Object.keys(N).map(k=>`<option value="${k}"${k==q?' selected':''}>${N[k]}</option>`).join('')+'</select>';
+  b.querySelector('select').onchange=e=>{document.documentElement.setAttribute('data-skin',e.target.value);history.replaceState(null,'','?skin='+e.target.value)};document.body.appendChild(b)}})();
