@@ -149,3 +149,9 @@ function aplicaDeco(){const k=C.deco;if(!k||!DECO[k])return;const d=DECO[k];docu
  if(q&&N[q]){const b=document.createElement('div');b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:60;background:#fff;color:#111;border:2px solid #111;border-radius:12px;padding:6px 8px;font:600 13px system-ui;box-shadow:0 2px 8px #0005';
   b.innerHTML='🎨 Visual: <select style="font:inherit">'+Object.keys(N).map(k=>`<option value="${k}"${k==q?' selected':''}>${N[k]}</option>`).join('')+'</select>';
   b.querySelector('select').onchange=e=>{document.documentElement.setAttribute('data-skin',e.target.value);history.replaceState(null,'','?skin='+e.target.value)};document.body.appendChild(b)}})();
+
+// ---- Seções dobráveis: abrir ao navegar pelo menu / link com #
+(function(){const abre=id=>{const s=id&&document.getElementById(id);const d=s&&s.querySelector(':scope > details.dobra');if(d){d.open=true;setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'start'}),50)}};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)abre(a.getAttribute('href').slice(1))});
+ addEventListener('hashchange',()=>abre(location.hash.slice(1)));
+ addEventListener('load',()=>{if(location.hash)abre(location.hash.slice(1))})})();

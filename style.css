@@ -123,3 +123,14 @@ html:not([data-skin]) .vitrine .card:not(.esg):hover{transform:translateY(-3px);
 /* Janela de pedido */
 .vitrine .mdesc{margin:0 0 6px;font-size:14px;color:color-mix(in srgb,var(--k) 70%,transparent)}.vitrine .mdesc:empty{display:none}
 .vitrine .total{font-weight:700;font-size:17px}
+
+/* ===== Seções dobráveis ===== */
+details.dobra{background:var(--card);border:1px solid color-mix(in srgb,var(--k) 14%,transparent);border-radius:16px;padding:0 18px}
+details.dobra>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+details.dobra>summary::-webkit-details-marker{display:none}
+details.dobra>summary h2{margin:0;font-size:22px}
+details.dobra>summary::after{content:'';width:10px;height:10px;border-right:2px solid var(--k);border-bottom:2px solid var(--k);transform:rotate(45deg);transition:transform .2s;margin-right:4px;flex:none}
+details.dobra[open]>summary::after{transform:rotate(-135deg)}
+details.dobra>summary:focus-visible{outline:2px solid var(--r);outline-offset:2px;border-radius:8px}
+.dobra-c{padding:0 0 18px}.dobra-c>p:first-child{margin-top:0}
+section:has(>details.dobra){padding-top:8px;padding-bottom:8px}
